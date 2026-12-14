@@ -1,0 +1,59 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "[Productnaam]",
+  "description": "[Unieke beschrijving]",
+  "image": [
+    "https://www.voorbeeld.be/img/[product].webp"
+  ],
+  "sku": "[SKU]",
+  "gtin13": "[EAN indien beschikbaar]",
+  "brand": {
+    "@type": "Brand",
+    "name": "[Merk]"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://www.voorbeeld.be/producten/[slug]",
+    "priceCurrency": "EUR",
+    "price": "[49.95]",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": "[0]",
+        "currency": "EUR"
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "BE"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 0,
+          "maxValue": 1,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 1,
+          "maxValue": 3,
+          "unitCode": "DAY"
+        }
+      }
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "BE",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    }
+  },
+  "_opmerking": "aggregateRating en review alleen toevoegen als echte reviews zichtbaar op de pagina staan. Prijs en beschikbaarheid moeten overeenkomen met de zichtbare pagina en de Merchant Center-feed. Verwijder dit veld voor publicatie."
+}

@@ -1,0 +1,23 @@
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.voorbeeld.be/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "[Categorie]",
+      "item": "https://www.voorbeeld.be/[categorie]/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "[Huidige pagina]"
+    }
+  ]
+}

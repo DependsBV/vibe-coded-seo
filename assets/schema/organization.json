@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.voorbeeld.be/#organization",
+      "name": "[Bedrijfsnaam]",
+      "legalName": "[Juridische naam BV]",
+      "url": "https://www.voorbeeld.be/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.voorbeeld.be/logo.png"
+      },
+      "description": "[Eén zin: wat het bedrijf doet en voor wie]",
+      "foundingDate": "[JJJJ]",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "KBO",
+        "value": "[0123.456.789]"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "[Straat 1]",
+        "postalCode": "[9000]",
+        "addressLocality": "[Gent]",
+        "addressCountry": "BE"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "[+32 ...]",
+        "email": "[info@voorbeeld.be]",
+        "availableLanguage": [
+          "nl",
+          "fr"
+        ]
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/[...]",
+        "[andere officiële profielen]"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.voorbeeld.be/#website",
+      "url": "https://www.voorbeeld.be/",
+      "name": "[Bedrijfsnaam]",
+      "publisher": {
+        "@id": "https://www.voorbeeld.be/#organization"
+      },
+      "inLanguage": "nl-BE"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "@context": "https://schema.org",
+  "@type": "[LocalBusiness-subtype, bv. Dentist, Restaurant, AutoRepair, Store]",
+  "@id": "https://www.voorbeeld.be/vestigingen/[stad]#location",
+  "name": "[Bedrijfsnaam] [Stad]",
+  "url": "https://www.voorbeeld.be/vestigingen/[stad]",
+  "image": "https://www.voorbeeld.be/img/[vestiging].webp",
+  "telephone": "[+32 ...]",
+  "priceRange": "[EUR-EUR]",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "[Straat 1]",
+    "postalCode": "[9000]",
+    "addressLocality": "[Gent]",
+    "addressCountry": "BE"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "[51.05]",
+    "longitude": "[3.72]"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "10:00",
+      "closes": "16:00"
+    }
+  ],
+  "parentOrganization": {
+    "@id": "https://www.voorbeeld.be/#organization"
+  },
+  "sameAs": [
+    "[link naar Google Business Profile of andere profielen van deze vestiging]"
+  ]
+}
