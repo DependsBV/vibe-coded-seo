@@ -6,18 +6,18 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://www.voorbeeld.be/"
+      "item": "https://www.example.com/"
     },
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "[Categorie]",
-      "item": "https://www.voorbeeld.be/[categorie]/"
+      "name": "[Category]",
+      "item": "https://www.example.com/[category]/"
     },
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "[Huidige pagina]"
+      "name": "[Current page]"
     }
   ]
 }

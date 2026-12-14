@@ -1,64 +1,64 @@
-# E-commerce
+# Ecommerce
 
-## Prioriteiten
+## Priorities
 
-1. Product- en categoriepagina's volledig in ruwe HTML (naam, prijs, voorraad, beschrijving, specificaties)
-2. Facetnavigatie en parameters onder controle
-3. Categoriepagina's als sterkste landingspagina's
-4. Product-schema met correcte Offer-gegevens
-5. Afhandeling van uitverkochte en verwijderde producten
+1. Product and category pages fully in raw HTML (name, price, stock, description, specifications)
+2. Faceted navigation and parameters under control
+3. Category pages as the strongest landing pages
+4. Product schema with correct Offer data
+5. Handling of sold-out and removed products
 
-## Facetten en filters
+## Facets and filters
 
-Het grootste risico bij webshops op schaal. Elke combinatie van filters (kleur, maat, prijs, merk, sortering) kan een eigen URL opleveren. Gevolg: duizenden dunne of dubbele URL's die crawlbudget verspillen.
+The biggest risk for online stores at scale. Every combination of filters (color, size, price, brand, sorting) can produce its own URL. Result: thousands of thin or duplicate URLs that waste crawl budget.
 
-Bepaal per facet:
-- **Indexeerbaar** als er zoekvolume op de combinatie zit ("zwarte sneakers", "Nike hardloopschoenen"): eigen statische URL, eigen title, H1 en tekst, opgenomen in de sitemap.
-- **Niet indexeerbaar** voor de rest: geen crawlbare links (filters als formulier of knop zonder href), of canonical naar de basiscategorie, of noindex. Sortering en paginagrootte nooit indexeerbaar.
+Decide per facet:
+- **Indexable** if there is search volume on the combination ("black sneakers", "Nike running shoes"): its own static URL, its own title, H1 and text, included in the sitemap.
+- **Not indexable** for the rest: no crawlable links (filters as a form or a button without href), or a canonical to the base category, or noindex. Sorting and page size are never indexable.
 
-In vibe-coded shops staan filters vaak in state zonder URL (dan is er geen indexatieprobleem, maar ook geen kans op longtail), of in query-parameters die allemaal crawlbaar zijn. Beide komen voor; kies bewust.
+In vibe-coded stores, filters are often in state without a URL (then there is no indexing problem, but also no long-tail opportunity), or in query parameters that are all crawlable. Both occur; choose deliberately.
 
-## Categoriepagina's
+## Category pages
 
-- Eigen intro- of uitlegtekst, niet alleen een productgrid. Zet de kern bovenaan, uitgebreidere uitleg en FAQ onder de producten.
-- Crawlbare paginering (`?page=2` met echte links), geen infinite scroll zonder fallback.
-- Interne links naar subcategorieën en populaire filters.
+- Their own intro or explanatory text, not just a product grid. Put the essentials at the top, and the more extensive explanation and FAQ below the products.
+- Crawlable pagination (`?page=2` with real links), no infinite scroll without a fallback.
+- Internal links to subcategories and popular filters.
 
-## Productpagina's
+## Product pages
 
-- Unieke beschrijving, niet de leverancierstekst die ook bij concurrenten staat.
-- Specificaties als HTML-tabel of lijst, niet enkel in afbeeldingen of tabs die client-side laden.
-- Varianten: één URL per product met varianten als optie, of aparte URL's per variant met canonical naar het hoofdproduct. Kies op basis van zoekgedrag.
-- Reviews server-side gerenderd als ze er zijn.
+- A unique description, not the supplier text that competitors also use.
+- Specifications as an HTML table or list, not only in images or in tabs that load client-side.
+- Variants: one URL per product with variants as options, or separate URLs per variant with a canonical to the main product. Choose based on search behavior.
+- Reviews rendered server-side if there are any.
 
-## Uitverkocht en verwijderd
+## Sold out and removed
 
-- Tijdelijk uitverkocht: pagina blijft 200, `availability` op OutOfStock, alternatieven tonen.
-- Definitief weg: 301 naar opvolger of meest relevante categorie; 410 als er niets relevants is.
-- Nooit massaal naar de homepage redirecten.
+- Temporarily sold out: the page stays 200, `availability` set to OutOfStock, show alternatives.
+- Permanently gone: 301 to the successor or the most relevant category; 410 if there is nothing relevant.
+- Never redirect in bulk to the homepage.
 
 ## Structured data
 
-| Pagina | Schema | Rich result in Google |
+| Page | Schema | Rich result in Google |
 |---|---|---|
-| Product | `Product` met `Offer` (price, priceCurrency, availability, url), `brand`, `sku`/`gtin`, `image`, eventueel `aggregateRating` en `review` | Ja: productsnippets en merchant listings. Voor merchant listings ook verzend- en retourinformatie (`shippingDetails`, `hasMerchantReturnPolicy`) |
-| Categorie | `BreadcrumbList`, eventueel `ItemList` | Breadcrumbs |
-| Homepage | `Organization` met retourbeleid op organisatieniveau, `WebSite` | Kennispaneel-context |
+| Product | `Product` with `Offer` (price, priceCurrency, availability, url), `brand`, `sku`/`gtin`, `image`, optionally `aggregateRating` and `review` | Yes: product snippets and merchant listings. For merchant listings, also shipping and return information (`shippingDetails`, `hasMerchantReturnPolicy`) |
+| Category | `BreadcrumbList`, optionally `ItemList` | Breadcrumbs |
+| Homepage | `Organization` with return policy at the organization level, `WebSite` | Knowledge panel context |
 
-Gebruik `assets/schema/product.json`. Reviews en ratings alleen als ze echt zijn en zichtbaar op de pagina staan.
+Use `assets/schema/product.json`. Reviews and ratings only if they are real and visible on the page.
 
-Koppel waar mogelijk Google Merchant Center; de feed en het schema moeten dezelfde prijs en beschikbaarheid tonen.
+Connect Google Merchant Center where possible; the feed and the schema must show the same price and availability.
 
-## Typische fouten in vibe-coded shops
+## Typical mistakes in vibe-coded stores
 
-- Producten en prijzen client-side opgehaald uit Supabase, Shopify Storefront API of Stripe.
-- Prijs in schema wijkt af van zichtbare prijs (of staat hardcoded in een template).
-- Alle productlinks als `onClick` op een kaart.
-- Cart en checkout indexeerbaar.
-- Productfoto's als enorme PNG's.
+- Products and prices fetched client-side from Supabase, the Shopify Storefront API or Stripe.
+- The price in the schema differs from the visible price (or is hardcoded in a template).
+- All product links as `onClick` on a card.
+- Cart and checkout indexable.
+- Product photos as huge PNGs.
 
 ## GEO
 
-- Productfeiten in tekst: afmetingen, materiaal, compatibiliteit, gebruik, voor wie.
-- Koopgidsen en vergelijkingen ("welke X voor Y") die naar categorieën linken.
-- Duidelijke verzend-, retour- en garantie-informatie in HTML; AI-systemen nemen die mee in aanbevelingen.
+- Product facts in text: dimensions, material, compatibility, use, who it is for.
+- Buying guides and comparisons ("which X for Y") that link to categories.
+- Clear shipping, return and warranty information in HTML; AI systems include it in recommendations.

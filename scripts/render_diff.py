@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Rendering-gate: vergelijkt wat een crawler zonder JavaScript ziet met de gerenderde pagina.
+"""Rendering gate: compares what a crawler sees without JavaScript with the rendered page.
 
-Gebruik:
-  python render_diff.py https://voorbeeld.be/ https://voorbeeld.be/product/x
-  python render_diff.py https://voorbeeld.be --ua gptbot
-  python render_diff.py https://voorbeeld.be --no-render --json
+Usage:
+  python render_diff.py https://example.com/ https://example.com/product/x
+  python render_diff.py https://example.com --ua gptbot
+  python render_diff.py https://example.com --no-render --json
 
-Gerenderde vergelijking (--renderer):
-  auto        Playwright als dat geïnstalleerd is, anders Firecrawl als
-              FIRECRAWL_API_KEY is ingesteld, anders alleen ruwe HTML (standaard)
-  playwright  lokaal (pip install playwright && playwright install chromium)
-  firecrawl   via de Firecrawl API; zet FIRECRAWL_API_KEY als omgevingsvariabele
-Zonder renderer toont het script alleen de ruwe HTML, wat voor de gate meestal al volstaat.
+Rendered comparison (--renderer):
+  auto        Playwright if installed, otherwise Firecrawl if
+              FIRECRAWL_API_KEY is set, otherwise raw HTML only (default)
+  playwright  local (pip install playwright && playwright install chromium)
+  firecrawl   through the Firecrawl API; set FIRECRAWL_API_KEY as an environment variable
+Without a renderer the script only shows the raw HTML, which is usually enough for the gate.
 """
 import argparse
 import json
@@ -29,7 +29,7 @@ FIRECRAWL_ENDPOINT = os.environ.get("FIRECRAWL_API_URL", "https://api.firecrawl.
 def render_firecrawl(url, timeout=90):
     key = os.environ.get("FIRECRAWL_API_KEY")
     if not key:
-        return None, "FIRECRAWL_API_KEY niet ingesteld"
+        return None, "FIRECRAWL_API_KEY not set"
     payload = json.dumps({"url": url, "formats": ["rawHtml"], "maxAge": 0}).encode()
     req = urllib.request.Request(FIRECRAWL_ENDPOINT, data=payload, method="POST", headers={
         "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
@@ -42,7 +42,7 @@ def render_firecrawl(url, timeout=90):
         return None, f"Firecrawl: {type(e).__name__}: {e}"
     html = (data.get("data") or {}).get("rawHtml") or (data.get("data") or {}).get("html")
     if not html:
-        return None, f"Firecrawl gaf geen HTML terug: {str(data)[:200]}"
+        return None, f"Firecrawl returned no HTML: {str(data)[:200]}"
     return html, None
 
 
@@ -54,14 +54,14 @@ def render(url, renderer="auto"):
         return html, err
     if os.environ.get("FIRECRAWL_API_KEY"):
         return render_firecrawl(url)
-    return None, f"{err}; geen FIRECRAWL_API_KEY als alternatief"
+    return None, f"{err}; no FIRECRAWL_API_KEY as a fallback"
 
 
 def render_playwright(url, timeout_ms=30000):
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        return None, "Playwright niet geïnstalleerd"
+        return None, "Playwright not installed"
     try:
         with sync_playwright() as p:
             b = p.chromium.launch()
@@ -76,27 +76,27 @@ def render_playwright(url, timeout_ms=30000):
 
 def verdict(raw, rendered):
     if raw["word_count"] < 100 and (rendered is None or rendered["word_count"] > 200 or raw["empty_root_div"]):
-        return "GEFAALD", "Ruwe HTML is (bijna) leeg; content hangt af van JavaScript."
+        return "FAILED", "Raw HTML is (nearly) empty; content depends on JavaScript."
     if rendered is None:
         if not raw["title"] or not raw["h1"]:
-            return "GEDEELTELIJK", "Title of H1 ontbreekt in ruwe HTML (geen gerenderde vergelijking beschikbaar)."
-        return "WAARSCHIJNLIJK OK", "Content aanwezig in ruwe HTML; geen gerenderde vergelijking gedaan."
+            return "PARTIAL", "Title or H1 missing in raw HTML (no rendered comparison available)."
+        return "LIKELY OK", "Content present in raw HTML; no rendered comparison done."
     issues = []
     if rendered["word_count"] and raw["word_count"] < 0.7 * rendered["word_count"]:
-        issues.append(f"slechts {raw['word_count']}/{rendered['word_count']} woorden in ruwe HTML")
+        issues.append(f"only {raw['word_count']}/{rendered['word_count']} words in raw HTML")
     for key, label in (("title", "title"), ("meta_description", "meta description"), ("canonical", "canonical")):
         if rendered[key] and raw[key] != rendered[key]:
-            issues.append(f"{label} verschilt of ontbreekt in ruwe HTML")
+            issues.append(f"{label} differs or is missing in raw HTML")
     if rendered["h1"] and not raw["h1"]:
-        issues.append("H1 ontbreekt in ruwe HTML")
+        issues.append("H1 missing in raw HTML")
     missing_ld = set(rendered["jsonld_types"]) - set(raw["jsonld_types"])
     if missing_ld:
-        issues.append(f"JSON-LD alleen client-side: {', '.join(sorted(missing_ld))}")
+        issues.append(f"JSON-LD client-side only: {', '.join(sorted(missing_ld))}")
     if rendered["internal_links"] and raw["internal_links"] < 0.7 * rendered["internal_links"]:
-        issues.append(f"interne links ruw {raw['internal_links']} vs gerenderd {rendered['internal_links']}")
+        issues.append(f"internal links raw {raw['internal_links']} vs rendered {rendered['internal_links']}")
     if issues:
-        return "GEDEELTELIJK", "; ".join(issues)
-    return "GESLAAGD", "Ruwe en gerenderde HTML komen overeen op de kernsignalen."
+        return "PARTIAL", "; ".join(issues)
+    return "PASSED", "Raw and rendered HTML match on the core signals."
 
 
 FIELDS = ["status", "word_count", "title", "meta_description", "canonical", "robots_meta", "x_robots_tag",
@@ -112,7 +112,7 @@ def analyse(url, ua, do_render, renderer="auto"):
     raw["status"] = r["status"]
     raw["x_robots_tag"] = next((v for k, v in r["headers"].items() if k.lower() == "x-robots-tag"), None)
     raw["final_url"] = r["url"]
-    rendered, rerr = (None, "overgeslagen")
+    rendered, rerr = (None, "skipped")
     if do_render:
         html, rerr = render(url, renderer)
         if html:
@@ -131,13 +131,13 @@ def show(res):
     print("=" * 78)
     print(res["url"])
     if res.get("error"):
-        print(f"  FOUT: {res['error']}")
+        print(f"  ERROR: {res['error']}")
         return
     if res["final_url"] != res["url"]:
-        print(f"  -> doorgestuurd naar {res['final_url']}")
-    print(f"  Oordeel: {res['verdict']}  ({res['reason']})")
+        print(f"  -> redirected to {res['final_url']}")
+    print(f"  Verdict: {res['verdict']}  ({res['reason']})")
     raw, ren = res["raw"], res.get("rendered")
-    print(f"  {'veld':<22}{'ruw (' + res['user_agent'] + ')':<30}{'gerenderd' if ren else ''}")
+    print(f"  {'field':<22}{'raw (' + res['user_agent'] + ')':<30}{'rendered' if ren else ''}")
     for k in FIELDS:
         if ren is None and k not in raw:
             continue
@@ -146,16 +146,16 @@ def show(res):
         fmt = lambda x: (str(x)[:27] + "...") if x is not None and len(str(x)) > 30 else str(x)
         print(f"  {k:<22}{fmt(a):<30}{fmt(b) if ren else ''}")
     if not ren:
-        print(f"  (gerenderd: {res.get('render_note')})")
+        print(f"  (rendered: {res.get('render_note')})")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("urls", nargs="+")
-    ap.add_argument("--ua", default="googlebot", help="googlebot, gptbot, oai-searchbot, claudebot, perplexitybot, browser of een eigen string")
-    ap.add_argument("--no-render", action="store_true", help="Sla de Playwright-vergelijking over")
+    ap.add_argument("--ua", default="googlebot", help="googlebot, gptbot, oai-searchbot, claudebot, perplexitybot, browser or a custom string")
+    ap.add_argument("--no-render", action="store_true", help="Skip the Playwright comparison")
     ap.add_argument("--renderer", choices=["auto", "playwright", "firecrawl"], default="auto")
-    ap.add_argument("--json", action="store_true", help="Output als JSON")
+    ap.add_argument("--json", action="store_true", help="Output as JSON")
     a = ap.parse_args()
     results = [analyse(u, a.ua, not a.no_render, a.renderer) for u in a.urls]
     if a.json:

@@ -3,16 +3,16 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.voorbeeld.be/#organization",
-      "name": "[Bedrijfsnaam]",
-      "legalName": "[Juridische naam BV]",
-      "url": "https://www.voorbeeld.be/",
+      "@id": "https://www.example.com/#organization",
+      "name": "[Company name]",
+      "legalName": "[Legal name BV]",
+      "url": "https://www.example.com/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.voorbeeld.be/logo.png"
+        "url": "https://www.example.com/logo.png"
       },
-      "description": "[Eén zin: wat het bedrijf doet en voor wie]",
-      "foundingDate": "[JJJJ]",
+      "description": "[One sentence: what the company does and for whom]",
+      "foundingDate": "[YYYY]",
       "identifier": {
         "@type": "PropertyValue",
         "propertyID": "KBO",
@@ -20,16 +20,16 @@
       },
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "[Straat 1]",
+        "streetAddress": "[Street 1]",
         "postalCode": "[9000]",
-        "addressLocality": "[Gent]",
+        "addressLocality": "[Ghent]",
         "addressCountry": "BE"
       },
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer service",
         "telephone": "[+32 ...]",
-        "email": "[info@voorbeeld.be]",
+        "email": "[info@example.com]",
         "availableLanguage": [
           "nl",
           "fr"
@@ -37,16 +37,16 @@
       },
       "sameAs": [
         "https://www.linkedin.com/company/[...]",
-        "[andere officiële profielen]"
+        "[other official profiles]"
       ]
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.voorbeeld.be/#website",
-      "url": "https://www.voorbeeld.be/",
-      "name": "[Bedrijfsnaam]",
+      "@id": "https://www.example.com/#website",
+      "url": "https://www.example.com/",
+      "name": "[Company name]",
       "publisher": {
-        "@id": "https://www.voorbeeld.be/#organization"
+        "@id": "https://www.example.com/#organization"
       },
       "inLanguage": "nl-BE"
     }

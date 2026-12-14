@@ -1,45 +1,45 @@
-# Lokale business
+# Local business
 
-Winkels, horeca, praktijken, salons, garages, kantoren met één of meerdere vestigingen.
+Shops, restaurants and cafes, practices, salons, garages, offices with one or more locations.
 
-## Prioriteiten
+## Priorities
 
-1. NAP (naam, adres, telefoon) consistent en als tekst op de site
-2. Eén pagina per vestiging bij meerdere locaties
-3. LocalBusiness-schema met het juiste subtype
-4. Afstemming met Google Business Profile
+1. NAP (name, address, phone) consistent and as text on the site
+2. One page per location when there are multiple locations
+3. LocalBusiness schema with the right subtype
+4. Alignment with Google Business Profile
 
-## Vestigingspagina's
+## Location pages
 
-Per vestiging een eigen URL met:
-- volledige NAP als tekst
-- openingsuren, inclusief afwijkende uren (feestdagen)
-- kaart (embed is prima, maar het adres moet ook als tekst staan)
-- unieke content: team, specifieke diensten, bereikbaarheid, parkeren, lokale info
-- link naar het Google Business Profile en reviews
+Per location, its own URL with:
+- the full NAP as text
+- opening hours, including exceptional hours (public holidays)
+- a map (an embed is fine, but the address must also be there as text)
+- unique content: team, specific services, accessibility, parking, local info
+- a link to the Google Business Profile and reviews
 
-Geen kopieën met alleen een andere plaatsnaam; dat geeft dunne content.
+No copies with only a different place name; that creates thin content.
 
-Een overzichtspagina met alle vestigingen, crawlbaar gelinkt (geen kaart die alleen via JS werkt).
+An overview page with all locations, linked in a crawlable way (not a map that only works through JS).
 
 ## Structured data
 
-Gebruik het specifiekste subtype dat past (`Restaurant`, `Dentist`, `AutoRepair`, `RealEstateAgent`, `Store`, ...). Per vestigingspagina een eigen `LocalBusiness` met `address`, `geo`, `openingHoursSpecification`, `telephone`, `url`, en `parentOrganization` naar de hoofdorganisatie.
+Use the most specific subtype that fits (`Restaurant`, `Dentist`, `AutoRepair`, `RealEstateAgent`, `Store`, ...). Per location page, a separate `LocalBusiness` with `address`, `geo`, `openingHoursSpecification`, `telephone`, `url`, and `parentOrganization` pointing to the main organization.
 
-Gebruik `assets/schema/local-business.json`.
+Use `assets/schema/local-business.json`.
 
 | Schema | Rich result in Google |
 |---|---|
-| `LocalBusiness` | Ondersteunt lokale context; het Google Business Profile is bepalender voor de lokale resultaten |
-| `Restaurant` met `menu`, `servesCuisine`, `acceptsReservations` | Context |
+| `LocalBusiness` | Supports local context; the Google Business Profile is more decisive for local results |
+| `Restaurant` with `menu`, `servesCuisine`, `acceptsReservations` | Context |
 
-## Typische fouten
+## Typical mistakes
 
-- Adres en uren alleen in een kaartwidget of afbeelding.
-- Openingsuren hardcoded op meerdere plaatsen die niet overeenkomen.
-- Vestigingen alleen via een zoekfunctie of kaart bereikbaar.
-- Telefoonnummer niet klikbaar (`tel:`) op mobiel.
+- Address and hours only in a map widget or image.
+- Opening hours hardcoded in several places that do not match.
+- Locations only reachable through a search function or map.
+- Phone number not clickable (`tel:`) on mobile.
 
 ## GEO
 
-AI-systemen beantwoorden "waar kan ik [dienst] in [plaats]". Ze combineren de site met Google Business Profile, reviewplatformen en directories. Zorg voor consistente gegevens overal, en voor tekst die beschrijft wat de zaak onderscheidt (specialisaties, prijsniveau, voor wie).
+AI systems answer "where can I get [service] in [place]". They combine the site with Google Business Profile, review platforms and directories. Make sure the data is consistent everywhere, and that there is text describing what sets the business apart (specializations, price level, who it is for).

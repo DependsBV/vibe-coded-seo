@@ -1,21 +1,21 @@
-# Nuxt en SvelteKit
+# Nuxt and SvelteKit
 
-Beide renderen standaard op de server. De aandachtspunten zijn vergelijkbaar met Next.js: houd content server-side, zet metadata per route, en zorg voor echte statuscodes.
+Both render on the server by default. The points of attention are similar to Next.js: keep content server-side, set metadata per route, and make sure status codes are real.
 
 ## Nuxt
 
-- **Rendering:** SSR standaard. `routeRules` voor statische pre-rendering (`prerender: true`) of ISR per route. Vermijd `ssr: false` op contentroutes en `<ClientOnly>` rond inhoudelijke content.
-- **Data:** `useFetch` of `useAsyncData`, zodat data op de server wordt opgehaald.
-- **Meta:** `useSeoMeta()` en `useHead()` per pagina; `app.head` in `nuxt.config` voor defaults.
-- **404:** `throw createError({ statusCode: 404 })` in de pagina of de data-fetch.
-- **Sitemap en robots:** de modules `@nuxtjs/sitemap` en `@nuxtjs/robots`, of de bundel `@nuxtjs/seo`. Stel de site-URL in.
-- **i18n:** `@nuxtjs/i18n` met prefixstrategie en automatische hreflang.
+- **Rendering:** SSR by default. `routeRules` for static pre-rendering (`prerender: true`) or ISR per route. Avoid `ssr: false` on content routes and `<ClientOnly>` around substantive content.
+- **Data:** `useFetch` or `useAsyncData`, so that data is fetched on the server.
+- **Meta:** `useSeoMeta()` and `useHead()` per page; `app.head` in `nuxt.config` for defaults.
+- **404:** `throw createError({ statusCode: 404 })` in the page or the data fetch.
+- **Sitemap and robots:** the modules `@nuxtjs/sitemap` and `@nuxtjs/robots`, or the `@nuxtjs/seo` bundle. Set the site URL.
+- **i18n:** `@nuxtjs/i18n` with a prefix strategy and automatic hreflang.
 
 ## SvelteKit
 
-- **Rendering:** SSR standaard. `export const prerender = true` in `+page.ts` of `+layout.ts` voor statische routes. Vermijd `export const ssr = false` op contentroutes.
-- **Data:** `load` in `+page.server.ts` of `+page.ts`.
-- **Meta:** `<svelte:head>` per pagina, idealiter via een herbruikbaar SEO-component.
-- **404:** `error(404, 'Not found')` uit `@sveltejs/kit` in `load`.
-- **Sitemap en robots:** endpoints `src/routes/sitemap.xml/+server.ts` en `robots.txt/+server.ts`.
-- **Adapter:** bij `adapter-static` moeten alle routes pre-renderbaar zijn; controleer de fallback-pagina en de 404-afhandeling van de host.
+- **Rendering:** SSR by default. `export const prerender = true` in `+page.ts` or `+layout.ts` for static routes. Avoid `export const ssr = false` on content routes.
+- **Data:** `load` in `+page.server.ts` or `+page.ts`.
+- **Meta:** `<svelte:head>` per page, ideally through a reusable SEO component.
+- **404:** `error(404, 'Not found')` from `@sveltejs/kit` in `load`.
+- **Sitemap and robots:** endpoints `src/routes/sitemap.xml/+server.ts` and `robots.txt/+server.ts`.
+- **Adapter:** with `adapter-static`, all routes must be prerenderable; check the fallback page and the host's 404 handling.

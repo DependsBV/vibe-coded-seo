@@ -1,29 +1,29 @@
 # Bolt.new
 
-**Laatst geverifieerd:** december 2026, op basis van externe analyses van medio 2026. Controleer de actuele Bolt-documentatie voor je platformclaims doorgeeft.
+**Last verified:** December 2026, based on external analyses from mid-2026. Check the current Bolt documentation before you pass on platform claims.
 
-## Stack en rendering
+## Stack and rendering
 
-Bolt genereert meestal een Vite + React SPA met client-side rendering. Op vraag kan Bolt ook andere frameworks opzetten (Astro, Next.js, SvelteKit), en dat bepaalt de SEO-mogelijkheden. Herken het framework via package.json; een `.bolt`-map wijst op een Bolt-project.
+Bolt usually generates a Vite + React SPA with client-side rendering. On request, Bolt can also set up other frameworks (Astro, Next.js, SvelteKit), and that determines the SEO options. Identify the framework through package.json; a `.bolt` folder points to a Bolt project.
 
-Medio 2026 had Bolt geen ingebouwde SSR- of prerenderoplossing vergelijkbaar met die van Lovable. Ga uit van client-side rendering tot de rendering-gate het tegendeel aantoont.
+In mid-2026, Bolt had no built-in SSR or prerender solution comparable to Lovable's. Assume client-side rendering until the rendering gate shows otherwise.
 
 ## Hosting
 
-Bolt-projecten worden vaak gepubliceerd via Netlify of op een `*.bolt.new`-host. Bij Netlify is de Prerender-extensie een snelle oplossing voor de rendering-gate. Controleer ook de indexeerbaarheid van de `*.netlify.app`-host.
+Bolt projects are often published through Netlify or on a `*.bolt.new` host. On Netlify, the Prerender extension is a quick fix for the rendering gate. Also check the indexability of the `*.netlify.app` host.
 
-## Aanbevolen aanpak
+## Recommended approach
 
-1. **Nieuwe of kleine contentsite:** laat Bolt het project opzetten in Astro of Next.js met statische generatie. Dat lost rendering structureel op.
-2. **Bestaande Vite-SPA:** prerenderlaag op de host (Netlify Prerender, Prerender.io, Bunny) of statische pre-rendering in de build, zie `frameworks/vite-spa.md`.
-3. **Volwassen project met veel pagina's:** exporteer naar GitHub en werk verder in code-modus.
+1. **New or small content site:** have Bolt set up the project in Astro or Next.js with static generation. That solves rendering structurally.
+2. **Existing Vite SPA:** a prerender layer on the host (Netlify Prerender, Prerender.io, Bunny) or static pre-rendering in the build, see `frameworks/vite-spa.md`.
+3. **Mature project with many pages:** export to GitHub and continue in code mode.
 
-## Typische problemen
+## Typical problems
 
-Dezelfde als bij de oude Lovable-stack: globale meta in `index.html`, knoppen in plaats van links, soft 404's door SPA-fallback (`/* /index.html 200` in `_redirects`), geen sitemap, client-side geladen content.
+The same as with the old Lovable stack: global meta in `index.html`, buttons instead of links, soft 404s caused by the SPA fallback (`/* /index.html 200` in `_redirects`), no sitemap, client-side loaded content.
 
-Let specifiek op de Netlify-regel `/* /index.html 200`: die maakt van elke onbestaande URL een 200. Met statische pre-rendering per route kan je de catch-all vervangen door een echte 404-pagina.
+Pay specific attention to the Netlify rule `/* /index.html 200`: it turns every nonexistent URL into a 200. With static pre-rendering per route, you can replace the catch-all with a real 404 page.
 
-## Prompt-modus
+## Prompt mode
 
-Gebruik dezelfde opbouw als in `lovable.md`: één wijziging per prompt, routes bij naam, controleerbaar resultaat. Voor meta in een Vite-SPA zonder prerendering is een prompt voor `react-helmet-async` onvoldoende; zonder pre-rendering zien crawlers de tags niet. Los eerst de rendering op.
+Use the same structure as in `lovable.md`: one change per prompt, routes by name, a verifiable result. For meta in a Vite SPA without prerendering, a prompt for `react-helmet-async` is not enough; without pre-rendering, crawlers do not see the tags. Fix the rendering first.

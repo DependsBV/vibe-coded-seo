@@ -1,48 +1,48 @@
-# GEO: zichtbaarheid in AI-zoeksystemen
+# GEO: visibility in AI search systems
 
-Geldt voor elke site. GEO bouwt verder op technische SEO; het vervangt die niet. Een pagina die niet crawlbaar is, wordt ook niet geciteerd.
+Applies to every site. GEO builds on technical SEO; it does not replace it. A page that cannot be crawled will not be cited either.
 
-## 1. Bereikbaarheid voor AI-bots
+## 1. Reachability for AI bots
 
-- **Ruwe HTML is de basis.** De meeste AI-crawlers voeren geen JavaScript uit. De rendering-gate in SKILL.md is voor GEO nog belangrijker dan voor Google.
-- **Bewuste keuze in robots.txt.** Maak onderscheid tussen bots die trainen en bots die live zoeken en citeren. Veel aanbieders hebben aparte user-agents, bijvoorbeeld bij OpenAI `GPTBot` (training) en `OAI-SearchBot` (zoeken) plus `ChatGPT-User` (opvragingen door gebruikers), bij Anthropic `ClaudeBot`, `Claude-SearchBot` en `Claude-User`, en `PerplexityBot`. Google gebruikt `Google-Extended` als token om gebruik voor Gemini-training te regelen, los van Googlebot. Controleer de actuele lijst in de documentatie van de aanbieders, want die verandert.
-- **Een gangbare keuze** voor bedrijven die zichtbaar willen zijn: zoek- en gebruikersbots toelaten, en per klant beslissen over trainingsbots. Vraag het de gebruiker als het niet duidelijk is; het is een zakelijke keuze, geen technische.
-- **Firewall en botbeveiliging.** Cloudflare en vergelijkbare diensten blokkeren AI-bots soms standaard. Controleer de instellingen als de gebruiker AI-zichtbaarheid wil maar bots geen toegang krijgen.
+- **Raw HTML is the foundation.** Most AI crawlers do not execute JavaScript. The rendering gate in SKILL.md matters even more for GEO than for Google.
+- **A deliberate choice in robots.txt.** Distinguish between bots that train and bots that search live and cite. Many providers have separate user agents, for example at OpenAI `GPTBot` (training) and `OAI-SearchBot` (search) plus `ChatGPT-User` (requests by users), at Anthropic `ClaudeBot`, `Claude-SearchBot` and `Claude-User`, and `PerplexityBot`. Google uses `Google-Extended` as a token to control use for Gemini training, separate from Googlebot. Check the current list in the providers' documentation, because it changes.
+- **A common choice** for businesses that want to be visible: allow search and user bots, and decide per client about training bots. Ask the user if it is not clear; it is a business choice, not a technical one.
+- **Firewall and bot protection.** Cloudflare and similar services sometimes block AI bots by default. Check the settings if the user wants AI visibility but bots do not get access.
 
-## 2. Feiten server-side en leesbaar
+## 2. Facts server-side and readable
 
-AI-systemen citeren concrete, controleerbare informatie. Zorg dat die als tekst in de HTML staat:
+AI systems cite concrete, verifiable information. Make sure it is in the HTML as text:
 
-- prijzen of prijsranges, pakketten
-- adressen, openingsuren, werkgebied
-- specificaties, afmetingen, compatibiliteit
-- oprichtingsjaar, aantal klanten, certificeringen, team
-- voorwaarden (levering, retour, garantie)
+- prices or price ranges, packages
+- addresses, opening hours, service area
+- specifications, dimensions, compatibility
+- founding year, number of clients, certifications, team
+- terms (delivery, returns, warranty)
 
-Niet alleen in afbeeldingen, pdf's, tooltips of client-side opgehaalde widgets.
+Not only in images, PDFs, tooltips or client-side loaded widgets.
 
-## 3. Entiteitsinformatie
+## 3. Entity information
 
-Zoeksystemen moeten begrijpen wie het merk is en kunnen controleren dat het bestaat.
+Search systems must understand who the brand is and be able to verify that it exists.
 
-- Een over-ons-pagina met feiten: wie, wat, waar, sinds wanneer, voor wie.
-- Teampagina's of auteursprofielen met expertise.
-- Organization-schema met `sameAs` naar externe profielen.
-- Consistente naam, adres en beschrijving over de site, Google Business Profile, LinkedIn en directories.
+- An about page with facts: who, what, where, since when, for whom.
+- Team pages or author profiles with expertise.
+- Organization schema with `sameAs` to external profiles.
+- Consistent name, address and description across the site, Google Business Profile, LinkedIn and directories.
 
-## 4. Content die citeerbaar is
+## 4. Content that can be cited
 
-- Beantwoord de kernvraag van de pagina bovenaan in één tot drie zinnen, en werk daarna uit.
-- Gebruik duidelijke koppen die als vraag of onderwerp leesbaar zijn.
-- Tabellen en lijsten voor vergelijkingen en specificaties.
-- Vergelijkings- en alternatievenpagina's ("X vs Y", "alternatief voor X") worden vaak geciteerd bij B2B en SaaS.
-- Toon actualiteit: zichtbare datum van laatste update bij content waar dat telt.
-- Bronvermelding bij cijfers en claims.
+- Answer the core question of the page at the top in one to three sentences, and elaborate afterwards.
+- Use clear headings that read as a question or topic.
+- Tables and lists for comparisons and specifications.
+- Comparison and alternatives pages ("X vs Y", "alternative to X") are often cited in B2B and SaaS.
+- Show freshness: a visible last-updated date on content where that matters.
+- Cite sources for figures and claims.
 
 ## 5. llms.txt
 
-`llms.txt` is een voorstel voor een markdown-bestand in de root dat een site samenvat voor taalmodellen. Er is geen bewijs dat grote AI-zoeksystemen het systematisch gebruiken. Behandel het als optioneel en goedkoop: voeg het toe als de gebruiker het wil, maar presenteer het niet als een factor met aangetoonde impact.
+`llms.txt` is a proposal for a markdown file in the root that summarizes a site for language models. There is no evidence that major AI search systems use it systematically. Treat it as optional and cheap: add it if the user wants it, but do not present it as a factor with proven impact.
 
-## 6. Meten
+## 6. Measuring
 
-AI-zichtbaarheid meet je niet in Search Console. Adviseer na de fixes een meting met een AI-visibility-tool die prompts over meerdere AI-systemen opvolgt (vermeldingen, citaties, share of voice tegenover concurrenten), en een herhaalmeting na enkele weken. Leg de nulmeting vast vóór de fixes als dat nog kan.
+You do not measure AI visibility in Search Console. After the fixes, recommend a measurement with an AI visibility tool that tracks prompts across multiple AI systems (mentions, citations, share of voice against competitors), and a repeat measurement after a few weeks. Record the baseline before the fixes if that is still possible.

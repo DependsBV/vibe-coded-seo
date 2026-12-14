@@ -1,18 +1,18 @@
-# Bolt: eerste prompt met SEO-fundament
+# Bolt: first prompt with an SEO foundation
 
-Gebruik dit als (deel van) de eerste prompt van een nieuw Bolt-project. Vul de [velden] in. Voeg daarna `AGENTS.md` uit deze map toe aan de projectroot, zodat de regels in het project blijven staan.
+Use this as (part of) the first prompt of a new Bolt project. Fill in the [fields]. Then add `AGENTS.md` from this folder to the project root, so the rules stay in the project.
 
 ---
-Bouw [korte omschrijving van de site] als [Astro met statische output / Next.js App Router met statische generatie]. Geen client-side gerenderde single-page app: de content moet in de HTML staan zonder JavaScript, omdat zoekmachines en AI-crawlers de site moeten kunnen lezen.
+Build [short description of the site] as [Astro with static output / Next.js App Router with static generation]. No client-side rendered single-page app: the content must be in the HTML without JavaScript, because search engines and AI crawlers must be able to read the site.
 
-Zet vanaf het begin op:
-1. Eén configuratiebestand met SITE_URL = [https://www.voorbeeld.be], bedrijfsnaam, adres en sociale profielen.
-2. Een SEO-component of metadata-helper die per pagina verplicht title en description vraagt en canonical, Open Graph en hreflang automatisch invult.
-3. Een layout met header, nav, main en footer, en navigatie met echte links.
-4. Een automatisch gegenereerde sitemap.xml en een robots.txt die naar de sitemap verwijst.
-5. Een echte 404-pagina met status 404.
-6. Organization- en WebSite-JSON-LD in de layout.
-7. [Bij meertaligheid: routes met /nl/ en /fr/ prefix en hreflang.]
+Set up from the start:
+1. One configuration file with SITE_URL = [https://www.example.com], company name, address and social profiles.
+2. An SEO component or metadata helper that requires a title and description per page and fills in canonical, Open Graph and hreflang automatically.
+3. A layout with header, nav, main and footer, and navigation with real links.
+4. An automatically generated sitemap.xml and a robots.txt that references the sitemap.
+5. A real 404 page with status 404.
+6. Organization and WebSite JSON-LD in the layout.
+7. [For a multilingual setup: routes with /nl/ and /fr/ prefix and hreflang.]
 
-Pagina's: [lijst]. Elke pagina krijgt een unieke title, description en één H1.
+Pages: [list]. Every page gets a unique title, description and one H1.
 ---

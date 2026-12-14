@@ -1,41 +1,41 @@
 # TanStack Start
 
-Full-stack React-framework met SSR, SSG en CSR per route. Nieuwe Lovable-projecten draaien erop. De API is de voorbije versies meermaals gewijzigd: controleer de versie in package.json en de actuele TanStack-documentatie voor je code schrijft.
+Full-stack React framework with SSR, SSG and CSR per route. New Lovable projects run on it. The API has changed several times over recent versions: check the version in package.json and the current TanStack documentation before you write code.
 
 ## Rendering
 
-- SSR is standaard. Controleer of routes niet expliciet op client-only (`ssr: false`) staan, behalve waar dat bewust is (dashboards, accountpagina's).
-- Data ophalen in de `loader` van de route, niet in `useEffect`. Alleen data uit de loader zit in de server-gerenderde HTML.
-- Statische pre-rendering is mogelijk via de prerender-optie in de Vite-plugin van TanStack Start, met link-crawling om alle routes te vinden. Interessant voor contentpagina's die weinig wijzigen.
+- SSR is the default. Check that routes are not explicitly set to client-only (`ssr: false`), except where that is intentional (dashboards, account pages).
+- Fetch data in the route's `loader`, not in `useEffect`. Only data from the loader is in the server-rendered HTML.
+- Static pre-rendering is possible through the prerender option in the TanStack Start Vite plugin, with link crawling to find all routes. Useful for content pages that rarely change.
 
 ## Metadata per route
 
 ```ts
-export const Route = createFileRoute('/diensten/$slug')({
+export const Route = createFileRoute('/services/$slug')({
   loader: ({ params }) => getService(params.slug),
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData.title} | Merk` },
+      { title: `${loaderData.title} | Brand` },
       { name: 'description', content: loaderData.description },
       { property: 'og:title', content: loaderData.title },
     ],
-    links: [{ rel: 'canonical', href: `https://www.voorbeeld.be/diensten/${loaderData.slug}` }],
+    links: [{ rel: 'canonical', href: `https://www.example.com/services/${loaderData.slug}` }],
     scripts: [{ type: 'application/ld+json', children: JSON.stringify(serviceJsonLd(loaderData)) }],
   }),
   component: ServicePage,
 });
 ```
 
-De root-route moet `<HeadContent />` in de `<head>` renderen, anders komen de tags niet in de HTML. Controleer dat als eerste wanneer meta ontbreekt.
+The root route must render `<HeadContent />` in the `<head>`, otherwise the tags do not end up in the HTML. Check that first when meta is missing.
 
 ## 404
 
-Gooi `notFound()` in de loader als een item niet bestaat en definieer een `notFoundComponent`. Controleer met `crawl_check.py` dat de serverstatus effectief 404 is.
+Throw `notFound()` in the loader when an item does not exist, and define a `notFoundComponent`. Check with `crawl_check.py` that the server status is actually 404.
 
-## Sitemap en robots
+## Sitemap and robots
 
-Maak server-routes die `sitemap.xml` en `robots.txt` genereren op basis van de routes en de database. De syntax voor server-routes verschilt per versie; volg de documentatie van de geïnstalleerde versie.
+Create server routes that generate `sitemap.xml` and `robots.txt` based on the routes and the database. The syntax for server routes differs per version; follow the documentation of the installed version.
 
 ## Links
 
-Gebruik `<Link to="...">` van TanStack Router; die rendert een `<a href>`. Vervang `navigate()` op knoppen door links waar het om navigatie gaat.
+Use `<Link to="...">` from TanStack Router; it renders an `<a href>`. Replace `navigate()` on buttons with links where navigation is concerned.

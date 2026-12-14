@@ -1,17 +1,17 @@
 {
   "@context": "https://schema.org",
-  "@type": "[LocalBusiness-subtype, bv. Dentist, Restaurant, AutoRepair, Store]",
-  "@id": "https://www.voorbeeld.be/vestigingen/[stad]#location",
-  "name": "[Bedrijfsnaam] [Stad]",
-  "url": "https://www.voorbeeld.be/vestigingen/[stad]",
-  "image": "https://www.voorbeeld.be/img/[vestiging].webp",
+  "@type": "[LocalBusiness subtype, e.g. Dentist, Restaurant, AutoRepair, Store]",
+  "@id": "https://www.example.com/locations/[city]#location",
+  "name": "[Company name] [City]",
+  "url": "https://www.example.com/locations/[city]",
+  "image": "https://www.example.com/img/[location].webp",
   "telephone": "[+32 ...]",
   "priceRange": "[EUR-EUR]",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "[Straat 1]",
+    "streetAddress": "[Street 1]",
     "postalCode": "[9000]",
-    "addressLocality": "[Gent]",
+    "addressLocality": "[Ghent]",
     "addressCountry": "BE"
   },
   "geo": {
@@ -40,9 +40,9 @@
     }
   ],
   "parentOrganization": {
-    "@id": "https://www.voorbeeld.be/#organization"
+    "@id": "https://www.example.com/#organization"
   },
   "sameAs": [
-    "[link naar Google Business Profile of andere profielen van deze vestiging]"
+    "[link to Google Business Profile or other profiles of this location]"
   ]
 }

@@ -1,54 +1,54 @@
-# Leadgen en dienstverleners
+# Lead gen and service businesses
 
-Agencies, consultants, aannemers, advocaten, accountants, opleiders. Doel: aanvragen en contact.
+Agencies, consultants, contractors, lawyers, accountants, training providers. Goal: inquiries and contact.
 
-## Prioriteiten
+## Priorities
 
-1. Eén pagina per dienst, niet alle diensten op één pagina
-2. Bewijs: cases, referenties, team, certificeringen
-3. Conversiepaden die werken en meetbaar zijn
-4. Lokale signalen als het werkgebied regionaal is (zie ook `local.md`)
+1. One page per service, not all services on one page
+2. Proof: case studies, references, team, certifications
+3. Conversion paths that work and are measurable
+4. Local signals if the service area is regional (see also `local.md`)
 
-## Diensten
+## Services
 
-- Per dienst: wat het is, voor wie, aanpak, resultaat, prijsindicatie of wat de prijs bepaalt, FAQ, call-to-action.
-- Subdiensten als aparte pagina's als er zoekvraag op zit.
-- Interne links tussen verwante diensten en naar relevante cases.
+- Per service: what it is, who it is for, approach, result, a price indication or what determines the price, FAQ, call to action.
+- Sub-services as separate pages if there is search demand for them.
+- Internal links between related services and to relevant case studies.
 
-## Bewijs en E-E-A-T
+## Proof and E-E-A-T
 
-- Cases met klantnaam (waar toegestaan), uitgangssituatie, aanpak en resultaat.
-- Teampagina's met naam, rol, ervaring en links naar LinkedIn.
-- Auteursvermelding bij blogs en kennisartikels.
-- Echte reviews, bij voorkeur verwijzend naar een extern platform (Google, Trustpilot).
+- Case studies with the client name (where permitted), starting situation, approach and result.
+- Team pages with name, role, experience and links to LinkedIn.
+- Author attribution on blogs and knowledge articles.
+- Real reviews, preferably referring to an external platform (Google, Trustpilot).
 
-## Conversie
+## Conversion
 
-- Formulieren die server-side valideren en zonder JS-fouten verzenden. Test het formulier daadwerkelijk.
-- Bedankpagina of event voor conversiemeting.
-- Contactgegevens (telefoon, e-mail, adres) als tekst, niet alleen in een formulier.
+- Forms that validate server-side and submit without JS errors. Actually test the form.
+- A thank-you page or event for conversion tracking.
+- Contact details (phone, email, address) as text, not only in a form.
 
 ## Structured data
 
-| Pagina | Schema | Rich result in Google |
+| Page | Schema | Rich result in Google |
 |---|---|---|
-| Homepage | `Organization` of `ProfessionalService` (of een specifieker LocalBusiness-subtype) | Context, lokale resultaten |
-| Dienst | `Service` met `provider` en `areaServed` | Context |
-| Team | `Person` met `worksFor`, `jobTitle`, `sameAs` | Context |
-| Cases en artikels | `Article` | Beperkt |
+| Homepage | `Organization` or `ProfessionalService` (or a more specific LocalBusiness subtype) | Context, local results |
+| Service | `Service` with `provider` and `areaServed` | Context |
+| Team | `Person` with `worksFor`, `jobTitle`, `sameAs` | Context |
+| Case studies and articles | `Article` | Limited |
 
-Gebruik `assets/schema/service.json`.
+Use `assets/schema/service.json`.
 
-## Typische fouten
+## Typical mistakes
 
-- One-pager met ankers (`/#diensten`) in plaats van aparte pagina's.
-- Generieke AI-copy zonder concrete details, klantnamen of cijfers.
-- Testimonials zonder naam of bron.
-- Formulier dat client-side naar een niet-werkende endpoint post.
+- A one-pager with anchors (`/#services`) instead of separate pages.
+- Generic AI copy without concrete details, client names or numbers.
+- Testimonials without a name or source.
+- A form that posts client-side to a nonworking endpoint.
 
 ## GEO
 
-AI-systemen beantwoorden vragen als "beste [dienst] in [regio]" of "welk bureau voor [probleem]". Help ze met:
-- expliciete vermelding van werkgebied, specialisaties en sectoren;
-- feiten over het bedrijf (oprichtingsjaar, teamgrootte, klanten);
-- vermeldingen op externe bronnen (directories, brancheorganisaties, pers).
+AI systems answer questions such as "best [service] in [region]" or "which agency for [problem]". Help them with:
+- explicit mention of the service area, specializations and industries;
+- facts about the company (year founded, team size, clients);
+- mentions on external sources (directories, industry associations, press).

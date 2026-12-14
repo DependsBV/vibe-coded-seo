@@ -1,20 +1,20 @@
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": "[Productnaam]",
-  "description": "[Unieke beschrijving]",
+  "name": "[Product name]",
+  "description": "[Unique description]",
   "image": [
-    "https://www.voorbeeld.be/img/[product].webp"
+    "https://www.example.com/img/[product].webp"
   ],
   "sku": "[SKU]",
-  "gtin13": "[EAN indien beschikbaar]",
+  "gtin13": "[EAN if available]",
   "brand": {
     "@type": "Brand",
-    "name": "[Merk]"
+    "name": "[Brand]"
   },
   "offers": {
     "@type": "Offer",
-    "url": "https://www.voorbeeld.be/producten/[slug]",
+    "url": "https://www.example.com/products/[slug]",
     "priceCurrency": "EUR",
     "price": "[49.95]",
     "availability": "https://schema.org/InStock",
@@ -55,5 +55,5 @@
       "returnFees": "https://schema.org/FreeReturn"
     }
   },
-  "_opmerking": "aggregateRating en review alleen toevoegen als echte reviews zichtbaar op de pagina staan. Prijs en beschikbaarheid moeten overeenkomen met de zichtbare pagina en de Merchant Center-feed. Verwijder dit veld voor publicatie."
+  "_note": "Only add aggregateRating and review if real reviews are visible on the page. Price and availability must match the visible page and the Merchant Center feed. Remove this field before publishing."
 }

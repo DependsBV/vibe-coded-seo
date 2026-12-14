@@ -1,22 +1,22 @@
 # Next.js (App Router)
 
-Next.js rendert standaard op de server. De meeste problemen ontstaan doordat code onnodig client-side wordt gemaakt. Controleer de Next.js-versie in package.json; de API's hieronder gelden voor recente versies van de App Router. Bij de Pages Router (`pages/`-map) gebruik je `next/head` en `getStaticProps` of `getServerSideProps`.
+Next.js renders on the server by default. Most problems arise because code is made client-side unnecessarily. Check the Next.js version in package.json; the APIs below apply to recent versions of the App Router. With the Pages Router (`pages/` folder), you use `next/head` and `getStaticProps` or `getServerSideProps`.
 
 ## Rendering
 
-- `page.tsx` en `layout.tsx` moeten servercomponenten blijven. Verplaats `'use client'` naar kleine interactieve componenten.
-- Data ophalen in de servercomponent (`async function Page()`), niet in `useEffect`.
-- Statische generatie voor contentpagina's: `generateStaticParams` voor dynamische routes, en `export const revalidate = 3600` (of on-demand revalidatie) voor content die verandert.
+- `page.tsx` and `layout.tsx` must remain server components. Move `'use client'` to small interactive components.
+- Fetch data in the server component (`async function Page()`), not in `useEffect`.
+- Static generation for content pages: `generateStaticParams` for dynamic routes, and `export const revalidate = 3600` (or on-demand revalidation) for content that changes.
 
 ## Metadata
 
-In de root-layout:
+In the root layout:
 ```ts
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.voorbeeld.be'),
-  title: { default: 'Merk', template: '%s | Merk' },
+  metadataBase: new URL('https://www.example.com'),
+  title: { default: 'Brand', template: '%s | Brand' },
   description: '...',
-  openGraph: { siteName: 'Merk', locale: 'nl_BE', type: 'website' },
+  openGraph: { siteName: 'Brand', locale: 'nl_BE', type: 'website' },
 };
 ```
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }): Promise<Metadata> {
     title: item.seoTitle,
     description: item.seoDescription,
     alternates: {
-      canonical: `/producten/${item.slug}`,
+      canonical: `/products/${item.slug}`,
       languages: { 'nl-BE': `/nl/...`, 'fr-BE': `/fr/...` },
     },
     openGraph: { images: [item.image] },
@@ -36,46 +36,46 @@ export async function generateMetadata({ params }): Promise<Metadata> {
 }
 ```
 
-`metadataBase` zorgt dat relatieve canonicals absoluut worden. Zonder `metadataBase` krijg je in sommige gevallen localhost- of vercel.app-URL's.
+`metadataBase` makes relative canonicals absolute. Without `metadataBase`, in some cases you get localhost or vercel.app URLs.
 
 ## 404
 
-Roep `notFound()` aan uit `next/navigation` als een item niet bestaat. Dat geeft een echte 404 met `not-found.tsx`. Een component die zelf "niet gevonden" toont zonder `notFound()` geeft een 200.
+Call `notFound()` from `next/navigation` when an item does not exist. That returns a real 404 with `not-found.tsx`. A component that shows "not found" itself without `notFound()` returns a 200.
 
-## Sitemap en robots
+## Sitemap and robots
 
 `app/sitemap.ts`:
 ```ts
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const items = await getAllPublishedItems();
   return [
-    { url: 'https://www.voorbeeld.be/', lastModified: new Date() },
-    ...items.map(i => ({ url: `https://www.voorbeeld.be/producten/${i.slug}`, lastModified: i.updatedAt })),
+    { url: 'https://www.example.com/', lastModified: new Date() },
+    ...items.map(i => ({ url: `https://www.example.com/products/${i.slug}`, lastModified: i.updatedAt })),
   ];
 }
 ```
-Bij grote sites: `generateSitemaps` om op te splitsen.
+For large sites: `generateSitemaps` to split it up.
 
-`app/robots.ts` met verwijzing naar de sitemap. Zet op niet-productieomgevingen een disallow of noindex op basis van een omgevingsvariabele, zodat preview-deploys niet geïndexeerd worden.
+`app/robots.ts` with a reference to the sitemap. On non-production environments, set a disallow or noindex based on an environment variable, so that preview deploys are not indexed.
 
 ## Structured data
 
-JSON-LD rechtstreeks in de servercomponent:
+JSON-LD directly in the server component:
 ```tsx
 <script
   type="application/ld+json"
   dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
 />
 ```
-De `replace` voorkomt dat content met `</script>` de pagina breekt.
+The `replace` prevents content containing `</script>` from breaking the page.
 
 ## Performance
 
-- `next/image` met `priority` op de LCP-afbeelding en `sizes` op responsieve afbeeldingen.
-- `next/font` voor zelf gehoste fonts zonder layout shift.
-- `next/dynamic` voor zware client-componenten onder de vouw.
-- Controleer bundlegrootte met `@next/bundle-analyzer`.
+- `next/image` with `priority` on the LCP image and `sizes` on responsive images.
+- `next/font` for self-hosted fonts without layout shift.
+- `next/dynamic` for heavy client components below the fold.
+- Check bundle size with `@next/bundle-analyzer`.
 
-## Redirects en hosts
+## Redirects and hosts
 
-Redirects in `next.config` (`redirects()`) of middleware. Forceer het canonieke host-formaat (www of non-www) in middleware of in de hostinginstellingen.
+Redirects in `next.config` (`redirects()`) or middleware. Enforce the canonical host format (www or non-www) in middleware or in the hosting settings.

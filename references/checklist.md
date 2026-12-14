@@ -1,125 +1,125 @@
-# Basischecklist
+# Base checklist
 
-Geldt voor elke site, ongeacht type. Elk punt heeft een test. Noteer per punt: OK, probleem (met URL of bestand), of niet van toepassing.
+Applies to every site, regardless of type. Every item has a test. For each item, record: OK, problem (with URL or file), or not applicable.
 
-## Inhoud
+## Contents
 
-1. Indexeerbaarheid
+1. Indexability
 2. Meta per route
-3. Links en navigatie
-4. Statuscodes en URL-hygiëne
-5. Hosts en canonicals
-6. Sitemap en robots.txt
-7. Structured data (basis)
-8. Taal en hreflang
+3. Links and navigation
+4. Status codes and URL hygiene
+5. Hosts and canonicals
+6. Sitemap and robots.txt
+7. Structured data (basics)
+8. Language and hreflang
 9. Performance
-10. Afbeeldingen en media
-11. Toegankelijkheid die SEO raakt
-12. Analytics en consent
+10. Images and media
+11. Accessibility that affects SEO
+12. Analytics and consent
 
 ---
 
-## 1. Indexeerbaarheid
+## 1. Indexability
 
-- **Geen onbedoelde noindex.** Builders en starters zetten soms `noindex` in de layout tijdens ontwikkeling en vergeten het weg te halen. Test: `render_diff.py` toont de robots-meta; controleer ook de `X-Robots-Tag`-header.
-- **Hoofdcontent in ruwe HTML.** Zie de rendering-gate in SKILL.md.
-- **Geen content achter interactie.** Tabs, accordions, "lees meer" en modals mogen content visueel verbergen, maar de tekst moet in de DOM staan bij de eerste render. Test: zoek een zin uit de verborgen content in de ruwe HTML.
-- **Geen infinite scroll zonder gepagineerde fallback.** Elke lijstpagina moet bereikbaar zijn via `?page=2` of `/page/2` met echte links.
+- **No unintended noindex.** Builders and starters sometimes set `noindex` in the layout during development and forget to remove it. Test: `render_diff.py` shows the robots meta; also check the `X-Robots-Tag` header.
+- **Main content in raw HTML.** See the rendering gate in SKILL.md.
+- **No content behind interaction.** Tabs, accordions, "read more" and modals may hide content visually, but the text must be in the DOM on the first render. Test: search for a sentence from the hidden content in the raw HTML.
+- **No infinite scroll without a paginated fallback.** Every list page must be reachable via `?page=2` or `/page/2` with real links.
 
 ## 2. Meta per route
 
-Het meest voorkomende probleem in vibe-coded sites: één title en description uit `index.html` of de root-layout voor alle pagina's.
+The most common problem in vibe-coded sites: one title and description from `index.html` or the root layout for all pages.
 
-- **Unieke title per pagina**, 50 tot 60 tekens als richtwaarde, belangrijkste term vooraan, merknaam achteraan.
-- **Unieke meta description per pagina**, rond 150 tot 160 tekens, beschrijvend en niet als zoekwoordenlijst.
-- **Één H1 per pagina** die het onderwerp benoemt. AI-generators maken de H1 vaak een slogan ("Build the future"). Stel een beschrijvende H1 voor, eventueel met de slogan als subtitel.
-- **Logische koppenstructuur.** Koppen niet kiezen op lettergrootte. Componentbibliotheken gebruiken soms `h2` voor kaarttitels in grote aantallen.
-- **Open Graph en Twitter Card** per pagina (og:title, og:description, og:image, og:url). Social bots voeren meestal geen JS uit, dus ook dit moet server-side.
-- **`<html lang>`** correct ingesteld.
+- **Unique title per page**, 50 to 60 characters as a guideline, most important term first, brand name last.
+- **Unique meta description per page**, around 150 to 160 characters, descriptive and not a keyword list.
+- **One H1 per page** that names the topic. AI generators often make the H1 a slogan ("Build the future"). Suggest a descriptive H1, optionally with the slogan as a subtitle.
+- **Logical heading structure.** Do not choose headings based on font size. Component libraries sometimes use `h2` for card titles in large numbers.
+- **Open Graph and Twitter Card** per page (og:title, og:description, og:image, og:url). Social bots usually do not execute JS, so this must also be server-side.
+- **`<html lang>`** set correctly.
 
-Test: `render_diff.py` op meerdere routes en vergelijk de titles.
+Test: `render_diff.py` on several routes and compare the titles.
 
-## 3. Links en navigatie
+## 3. Links and navigation
 
-- **Echte links.** Navigatie moet `<a href="/pad">` zijn. In AI-code zie je vaak `<button onClick={() => navigate('/pad')}>` of klikbare `div`'s. Crawlers volgen die niet. In React Router: `<Link>`, in Next.js: `<Link>`, die renderen beide een `<a>`.
-- **Geen hash-routing** (`/#/pagina`). Alles na `#` wordt door zoekmachines genegeerd.
-- **Interne links naar belangrijke pagina's** vanuit navigatie, footer en contextueel in de tekst. Een pagina die nergens naar gelinkt wordt (orphan), wordt slecht gevonden.
-- **Beschrijvende ankerteksten** in plaats van "klik hier" of "lees meer".
-- **Broodkruimels** op diepere structuren, met BreadcrumbList-schema.
-- **Externe links** naar bronnen waar relevant; `rel="nofollow"` of `sponsored` alleen waar het hoort.
+- **Real links.** Navigation must be `<a href="/path">`. In AI code you often see `<button onClick={() => navigate('/path')}>` or clickable `div`s. Crawlers do not follow those. In React Router: `<Link>`, in Next.js: `<Link>`, both of which render an `<a>`.
+- **No hash routing** (`/#/page`). Search engines ignore everything after `#`.
+- **Internal links to important pages** from navigation, footer and in context within the text. A page that nothing links to (orphan) is hard to find.
+- **Descriptive anchor texts** instead of "click here" or "read more".
+- **Breadcrumbs** on deeper structures, with BreadcrumbList schema.
+- **External links** to sources where relevant; `rel="nofollow"` or `sponsored` only where appropriate.
 
-Test: `render_diff.py` telt interne links in ruwe en gerenderde HTML. Een groot verschil wijst op JS-navigatie.
+Test: `render_diff.py` counts internal links in raw and rendered HTML. A large difference points to JS navigation.
 
-## 4. Statuscodes en URL-hygiëne
+## 4. Status codes and URL hygiene
 
-- **Echte 404.** Een SPA met een catch-all route geeft voor elke URL een 200 met een "pagina niet gevonden"-component. Dat is een soft 404. Test: `crawl_check.py` vraagt een willekeurige onbestaande URL op.
-- **Eén variant per URL.** http naar https, www of non-www, trailing slash of niet, hoofdletters: één canonieke vorm, de rest 301 erheen.
-- **301 voor verplaatste pagina's**, geen 302 of JS-redirect.
-- **Leesbare, stabiele slugs** in kleine letters met koppeltekens, zonder ID's of query-parameters waar het kan.
-- **Parameters onder controle**: tracking- en sorteerparameters mogen geen indexeerbare duplicaten opleveren.
+- **Real 404.** A SPA with a catch-all route returns a 200 with a "page not found" component for every URL. That is a soft 404. Test: `crawl_check.py` requests a random nonexistent URL.
+- **One variant per URL.** http to https, www or non-www, trailing slash or not, uppercase: one canonical form, the rest 301 to it.
+- **301 for moved pages**, no 302 or JS redirect.
+- **Readable, stable slugs** in lowercase with hyphens, without IDs or query parameters where possible.
+- **Parameters under control**: tracking and sort parameters must not create indexable duplicates.
 
-## 5. Hosts en canonicals
+## 5. Hosts and canonicals
 
-- **Builder- en preview-hosts niet indexeerbaar.** Denk aan `*.lovable.app`, `*.bolt.new`, `*.vercel.app`, `*.netlify.app`, `*.replit.app`, `*.pages.dev` en preview-deploys per branch. Oplossing: 301 naar het eigen domein waar het platform dat toelaat, anders minstens een canonical naar het eigen domein, en bij voorkeur `X-Robots-Tag: noindex` op niet-productiehosts.
-- **Self-referencing canonical** op elke indexeerbare pagina, absoluut, met het productiedomein. Niet hardcoded naar de homepage voor alle pagina's (een vaak gemaakte fout in templates).
-- **Canonical in de ruwe HTML**, niet via JavaScript gezet.
+- **Builder and preview hosts not indexable.** Think of `*.lovable.app`, `*.bolt.new`, `*.vercel.app`, `*.netlify.app`, `*.replit.app`, `*.pages.dev` and per-branch preview deploys. Solution: 301 to the site's own domain where the platform allows it, otherwise at least a canonical to that domain, and preferably `X-Robots-Tag: noindex` on non-production hosts.
+- **Self-referencing canonical** on every indexable page, absolute, with the production domain. Not hardcoded to the homepage for all pages (a common mistake in templates).
+- **Canonical in the raw HTML**, not set via JavaScript.
 
-Test: `crawl_check.py --hosts host1,host2` controleert opgegeven extra hosts.
+Test: `crawl_check.py --hosts host1,host2` checks the given extra hosts.
 
-## 6. Sitemap en robots.txt
+## 6. Sitemap and robots.txt
 
-- **XML-sitemap** met alle indexeerbare, canonieke URL's met status 200, en niets anders. Gegenereerd in de build of dynamisch, zodat nieuwe pagina's automatisch meekomen. Een handgeschreven statische sitemap veroudert.
-- **`lastmod`** alleen als het een echte wijzigingsdatum is, niet de builddatum voor alle URL's.
-- **Sitemap-index** bij meer dan 50.000 URL's of per contenttype.
-- **robots.txt** op `/robots.txt` met status 200, verwijzing naar de sitemap, en geen onbedoelde `Disallow: /`.
-- **JS- en CSS-bestanden niet blokkeren**, anders kan Google niet renderen.
-- Beslis bewust over AI-bots, zie `geo.md`.
+- **XML sitemap** with all indexable, canonical URLs with status 200, and nothing else. Generated in the build or dynamically, so new pages are included automatically. A handwritten static sitemap goes out of date.
+- **`lastmod`** only if it is a real modification date, not the build date for all URLs.
+- **Sitemap index** for more than 50,000 URLs or per content type.
+- **robots.txt** at `/robots.txt` with status 200, a reference to the sitemap, and no unintended `Disallow: /`.
+- **Do not block JS and CSS files**, otherwise Google cannot render.
+- Decide deliberately about AI bots, see `geo.md`.
 
-## 7. Structured data (basis)
+## 7. Structured data (basics)
 
-Voor elke site:
-- **Organization** (of LocalBusiness-subtype) op de homepage met naam, logo, url, sameAs (sociale profielen, KBO-, LinkedIn- of Wikipedia-pagina waar van toepassing) en contactgegevens.
-- **WebSite** op de homepage.
-- **BreadcrumbList** op diepere pagina's.
+For every site:
+- **Organization** (or a LocalBusiness subtype) on the homepage with name, logo, url, sameAs (social profiles, KBO, LinkedIn or Wikipedia pages where applicable) and contact details.
+- **WebSite** on the homepage.
+- **BreadcrumbList** on deeper pages.
 
-Typespecifieke schema's staan in de site-type-modules. Regels:
-- JSON-LD in de ruwe HTML, niet geïnjecteerd na hydratatie.
-- Alleen markeren wat zichtbaar op de pagina staat.
-- Valideren met de Rich Results Test of de Schema.org-validator.
+Type-specific schemas are in the site type modules. Rules:
+- JSON-LD in the raw HTML, not injected after hydration.
+- Only mark up what is visible on the page.
+- Validate with the Rich Results Test or the Schema.org validator.
 
-## 8. Taal en hreflang
+## 8. Language and hreflang
 
-Relevant voor meertalige sites (in België vaak NL en FR, soms EN en DE).
+Relevant for multilingual sites (in Belgium often NL and FR, sometimes EN and DE).
 
-- **Elke taal op een eigen URL** (`/nl/`, `/fr/` of aparte domeinen). Taalwissel via state of cookie zonder URL-wijziging maakt de tweede taal onvindbaar.
-- **hreflang** wederkerig op alle taalversies, inclusief een verwijzing naar zichzelf, met correcte codes (`nl-BE`, `fr-BE`, `nl-NL`) en eventueel `x-default`.
-- **Geen automatische redirect op basis van IP of browsertaal** zonder alternatief; crawlers komen vaak uit de VS en zien dan alleen één taal.
-- **Vertaalde slugs en meta**, niet alleen vertaalde body.
+- **Each language on its own URL** (`/nl/`, `/fr/` or separate domains). Switching language via state or cookie without a URL change makes the second language impossible to find.
+- **hreflang** reciprocal on all language versions, including a reference to itself, with correct codes (`nl-BE`, `fr-BE`, `nl-NL`) and optionally `x-default`.
+- **No automatic redirect based on IP or browser language** without an alternative; crawlers often come from the US and then see only one language.
+- **Translated slugs and meta**, not just a translated body.
 
 ## 9. Performance
 
-- **LCP**: hero-afbeelding niet lazy loaden, wel `fetchpriority="high"`, juiste afmetingen, modern formaat.
-- **CLS**: width en height of aspect-ratio op afbeeldingen en embeds, fonts met `font-display: swap` en bij voorkeur zelf gehost en gepreload.
-- **INP**: grote JS-bundles opsplitsen, zware componenten (animaties, kaarten, carousels) uitstellen. AI-builders voegen vaak grote animatie- en iconenbibliotheken volledig toe.
-- **Onnodige dependencies** opsporen: meerdere iconensets, ongebruikte UI-componenten, moment.js en vergelijkbare.
-- Meten met PageSpeed Insights of Lighthouse op mobiel, en waar beschikbaar veldgegevens (CrUX) gebruiken boven labdata.
+- **LCP**: do not lazy load the hero image, do use `fetchpriority="high"`, correct dimensions, modern format.
+- **CLS**: width and height or aspect-ratio on images and embeds, fonts with `font-display: swap` and preferably self-hosted and preloaded.
+- **INP**: split large JS bundles, defer heavy components (animations, maps, carousels). AI builders often add large animation and icon libraries in full.
+- **Track down unnecessary dependencies**: multiple icon sets, unused UI components, moment.js and similar.
+- Measure with PageSpeed Insights or Lighthouse on mobile, and where available use field data (CrUX) over lab data.
 
-## 10. Afbeeldingen en media
+## 10. Images and media
 
-- Beschrijvende **alt**-tekst op inhoudelijke afbeeldingen, lege alt op decoratieve.
-- **Beschrijvende bestandsnamen** in plaats van `image-1.png` of hashes waar de builder dat toelaat.
-- **WebP of AVIF**, responsieve `srcset`.
-- **Belangrijke tekst niet in afbeeldingen.** AI-builders maken soms hero's met tekst in een gegenereerde afbeelding.
-- Video: eigen thumbnail, VideoObject-schema als de video centraal staat.
+- Descriptive **alt** text on content images, empty alt on decorative ones.
+- **Descriptive file names** instead of `image-1.png` or hashes where the builder allows it.
+- **WebP or AVIF**, responsive `srcset`.
+- **No important text in images.** AI builders sometimes make heroes with text in a generated image.
+- Video: own thumbnail, VideoObject schema if the video is central.
 
-## 11. Toegankelijkheid die SEO raakt
+## 11. Accessibility that affects SEO
 
-- Semantische HTML: `header`, `nav`, `main`, `article`, `footer`.
-- Formulierlabels, knoppen met tekst of `aria-label`.
-- Voldoende contrast. Niet direct een rankingfactor, wel gebruikerssignaal en vaak een wettelijke verplichting (European Accessibility Act).
+- Semantic HTML: `header`, `nav`, `main`, `article`, `footer`.
+- Form labels, buttons with text or `aria-label`.
+- Sufficient contrast. Not directly a ranking factor, but a user signal and often a legal requirement (European Accessibility Act).
 
-## 12. Analytics en consent
+## 12. Analytics and consent
 
-- Analytics en Search Console gekoppeld en geverifieerd op het productiedomein.
-- In de EU: consentbanner die analytics pas na toestemming laadt, of Consent Mode correct ingesteld.
-- De consentbanner mag de hoofdcontent niet uit de ruwe HTML duwen of LCP blokkeren.
+- Analytics and Search Console connected and verified on the production domain.
+- In the EU: a consent banner that loads analytics only after consent, or Consent Mode set up correctly.
+- The consent banner must not push the main content out of the raw HTML or block LCP.

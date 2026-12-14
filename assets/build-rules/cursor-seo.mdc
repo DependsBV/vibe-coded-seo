@@ -1,15 +1,15 @@
 ---
-description: SEO- en GEO-regels voor pagina's, routes, layouts en content (template uit de vibe-coded-seo skill van Depends)
+description: SEO and GEO rules for pages, routes, layouts and content (template from the vibe-coded-seo skill by Depends)
 globs: ["**/app/**", "**/pages/**", "**/routes/**", "**/src/content/**", "**/layouts/**"]
 alwaysApply: false
 ---
 
-- Inhoudelijke pagina's renderen op de server of statisch; data in de server-loader of servercomponent, niet in useEffect.
-- Elke pagina: unieke title en description via de centrale SEO-helper, één H1, absolute self-canonical op [https://www.voorbeeld.be], Open Graph.
-- Navigatie met echte links (<a href> of Link), geen navigate() op knoppen, geen hash-routing.
-- Onbestaande URL's: status 404. Verplaatst: 301.
-- Nieuwe routes komen automatisch in de sitemap; noindex-routes niet.
-- JSON-LD server-side, alleen zichtbare gegevens, nooit verzonnen reviews of ratings.
-- Afbeeldingen: alt, afmetingen, modern formaat; LCP-afbeelding niet lazy.
-- Meertalig: taalprefix in URL, hreflang, vertaalde slug en meta.
-- Na een nieuwe route: meld of title, description, H1, canonical, sitemap, schema en interne links in orde zijn.
+- Content pages render on the server or statically; data in the server loader or server component, not in useEffect.
+- Every page: unique title and description via the central SEO helper, one H1, absolute self-canonical on [https://www.example.com], Open Graph.
+- Navigation with real links (<a href> or Link), no navigate() on buttons, no hash routing.
+- Nonexistent URLs: status 404. Moved: 301.
+- New routes are added to the sitemap automatically; noindex routes are not.
+- JSON-LD server-side, only visible data, never made-up reviews or ratings.
+- Images: alt, dimensions, modern format; LCP image not lazy.
+- Multilingual: language prefix in the URL, hreflang, translated slug and meta.
+- After a new route: report whether title, description, H1, canonical, sitemap, schema and internal links are in order.

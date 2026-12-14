@@ -1,35 +1,35 @@
 # Vite + React SPA (React Router)
 
-De standaardoutput van oudere Lovable-projecten, Bolt en veel snelle prototypes. De server stuurt `index.html` met een lege `<div id="root">`. Alles wat erna komt, hangt af van JavaScript.
+The default output of older Lovable projects, Bolt and many quick prototypes. The server sends `index.html` with an empty `<div id="root">`. Everything that follows depends on JavaScript.
 
-## Beslisboom
+## Decision tree
 
-1. **Is SEO-verkeer belangrijk voor deze site?** Nee (interne tool, app achter login): beperk je tot meta op de landingspagina, noindex op de app, en stop hier.
-2. **Hoeveel pagina's, en hoe vaak verandert de content?**
-   - Weinig pagina's, weinig wijzigingen: statische pre-rendering in de build.
-   - Veel pagina's of content uit een database: prerenderlaag op de host, of migratie.
-3. **Code-toegang en tijd voor een migratie?** Voor een contentsite die moet groeien, is migratie naar Astro (contentsite), Next.js of TanStack Start (meer app-logica) de structurele oplossing. Stel het voor met de afweging, voer het niet uit zonder bevestiging.
+1. **Is SEO traffic important for this site?** No (internal tool, app behind a login): limit yourself to meta on the landing page, noindex on the app, and stop here.
+2. **How many pages, and how often does the content change?**
+   - Few pages, few changes: static pre-rendering in the build.
+   - Many pages or content from a database: a prerender layer on the host, or migration.
+3. **Code access and time for a migration?** For a content site that needs to grow, migrating to Astro (content site), Next.js or TanStack Start (more app logic) is the structural solution. Propose it with the trade-offs; do not carry it out without confirmation.
 
-## Optie A: statische pre-rendering in de build
+## Option A: static pre-rendering in the build
 
-Genereert per route een HTML-bestand met de gerenderde content. Mogelijke tools: `vite-react-ssg`, of een eigen script dat de build met Playwright per route rendert en wegschrijft. Controleer of de gekozen library nog onderhouden wordt en compatibel is met de React- en React Router-versie; `react-snap` wordt bijvoorbeeld niet meer onderhouden.
+Generates an HTML file per route with the rendered content. Possible tools: `vite-react-ssg`, or a custom script that renders the build per route with Playwright and writes it out. Check whether the chosen library is still maintained and compatible with the React and React Router versions; `react-snap`, for example, is no longer maintained.
 
-Aandachtspunten:
-- Elke route moet bekend zijn bij de build (lijst van slugs uit de database of het CMS).
-- Data die in de browser opgehaald wordt, moet tijdens de pre-render beschikbaar zijn, anders staat er een spinner in de HTML.
-- Na pre-rendering: vervang de catch-all fallback (`/* /index.html 200`) door een echte 404-pagina.
+Points of attention:
+- Every route must be known to the build (a list of slugs from the database or the CMS).
+- Data that is fetched in the browser must be available during the pre-render, otherwise there is a spinner in the HTML.
+- After pre-rendering: replace the catch-all fallback (`/* /index.html 200`) with a real 404 page.
 
-## Optie B: prerenderlaag op de host
+## Option B: prerender layer on the host
 
-Een dienst die voor bots een gerenderde versie serveert (Prerender.io, Netlify Prerender, Bunny Optimizer, DNS-oplossingen voor builders). Snel en zonder codewijziging. Nadelen: extra kost, cache die achterloopt op wijzigingen, en het lost performance voor gebruikers niet op. Controleer na installatie met `render_diff.py` met verschillende user-agents (`--ua googlebot`, `--ua gptbot`).
+A service that serves a rendered version to bots (Prerender.io, Netlify Prerender, Bunny Optimizer, DNS solutions for builders). Fast and without code changes. Downsides: extra cost, a cache that lags behind changes, and it does not solve performance for users. After installation, check with `render_diff.py` using different user agents (`--ua googlebot`, `--ua gptbot`).
 
 ## Meta
 
-Gebruik `react-helmet-async` of de ingebouwde `<title>`- en `<meta>`-ondersteuning van React 19 per pagina. Dit heeft alleen effect voor crawlers als optie A of B actief is. Zonder pre-rendering zien AI-bots alleen wat in `index.html` staat; zet daar minstens een goede title, description en Organization-schema voor de homepage.
+Use `react-helmet-async` or React 19's built-in `<title>` and `<meta>` support per page. This only has an effect for crawlers if option A or B is active. Without pre-rendering, AI bots only see what is in `index.html`; put at least a good title, description and Organization schema for the homepage there.
 
-## Overige punten
+## Other points
 
-- `BrowserRouter`, nooit `HashRouter`.
-- `<Link>` voor navigatie.
-- Sitemap genereren in een build-script op basis van de routes en de content.
-- Code-splitting per route met `lazy()` om de initiële bundle klein te houden.
+- `BrowserRouter`, never `HashRouter`.
+- `<Link>` for navigation.
+- Generate the sitemap in a build script based on the routes and the content.
+- Code splitting per route with `lazy()` to keep the initial bundle small.

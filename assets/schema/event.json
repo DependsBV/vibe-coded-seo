@@ -1,41 +1,41 @@
 {
   "@context": "https://schema.org",
-  "@type": "[Event of subtype: BusinessEvent, ExhibitionEvent, MusicEvent, EducationEvent]",
-  "name": "[Naam event 2027]",
-  "description": "[Thema, doelgroep]",
+  "@type": "[Event or subtype: BusinessEvent, ExhibitionEvent, MusicEvent, EducationEvent]",
+  "name": "[Event name 2027]",
+  "description": "[Theme, target audience]",
   "startDate": "[2027-03-10T10:00:00+01:00]",
   "endDate": "[2027-03-12T18:00:00+01:00]",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "location": {
     "@type": "Place",
-    "name": "[Locatie]",
+    "name": "[Venue]",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "[Straat 1]",
+      "streetAddress": "[Street 1]",
       "postalCode": "[2000]",
-      "addressLocality": "[Antwerpen]",
+      "addressLocality": "[Antwerp]",
       "addressCountry": "BE"
     }
   },
   "image": [
-    "https://www.voorbeeld.be/img/[event].webp"
+    "https://www.example.com/img/[event].webp"
   ],
   "offers": {
     "@type": "Offer",
-    "url": "https://www.voorbeeld.be/tickets",
+    "url": "https://www.example.com/tickets",
     "price": "[25]",
     "priceCurrency": "EUR",
     "availability": "https://schema.org/InStock",
     "validFrom": "[2026-11-01T00:00:00+01:00]"
   },
   "organizer": {
-    "@id": "https://www.voorbeeld.be/#organization"
+    "@id": "https://www.example.com/#organization"
   },
   "performer": [
     {
       "@type": "Person",
-      "name": "[Spreker of artiest]"
+      "name": "[Speaker or artist]"
     }
   ]
 }

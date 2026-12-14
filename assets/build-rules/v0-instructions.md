@@ -1,18 +1,18 @@
-# v0 project instructions: SEO en GEO
+# v0 project instructions: SEO and GEO
 
-Plak de tekst tussen de lijnen in de project instructions van het v0-project. Vul de [velden] in.
+Paste the text between the lines into the project instructions of the v0 project. Fill in the [fields].
 
 ---
-Deze site moet indexeerbaar en citeerbaar zijn voor zoekmachines en AI-systemen.
-Domein: [https://www.voorbeeld.be]. Type: [sitetype]. Talen: [nl-BE].
+This site must be indexable and citable for search engines and AI systems.
+Domain: [https://www.example.com]. Type: [site type]. Languages: [nl-BE].
 
-- page.tsx en layout.tsx blijven servercomponenten. Zet 'use client' alleen in kleine interactieve componenten.
-- Data ophalen in de servercomponent, niet in useEffect.
-- metadataBase in de root-layout; generateMetadata per route met unieke title, description, alternates.canonical en openGraph.
-- app/sitemap.ts en app/robots.ts dynamisch; robots disallow op niet-productieomgevingen.
-- notFound() voor onbestaande items, zodat status 404 is.
-- Navigatie met next/link. Afbeeldingen met next/image, priority op de LCP-afbeelding.
-- JSON-LD als script in de servercomponent: Organization in de root-layout, [Service/Article/Product] per paginatype. Alleen echte, zichtbare gegevens.
-- Eén beschrijvende H1 per pagina.
-- Meld na elke nieuwe route of metadata, canonical, sitemap en schema in orde zijn.
+- page.tsx and layout.tsx remain server components. Put 'use client' only in small interactive components.
+- Fetch data in the server component, not in useEffect.
+- metadataBase in the root layout; generateMetadata per route with a unique title, description, alternates.canonical and openGraph.
+- app/sitemap.ts and app/robots.ts dynamic; robots disallow on non-production environments.
+- notFound() for nonexistent items, so the status is 404.
+- Navigation with next/link. Images with next/image, priority on the LCP image.
+- JSON-LD as a script in the server component: Organization in the root layout, [Service/Article/Product] per page type. Only real, visible data.
+- One descriptive H1 per page.
+- After every new route, report whether metadata, canonical, sitemap and schema are in order.
 ---

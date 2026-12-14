@@ -1,25 +1,25 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "[Titel, max. ongeveer 110 tekens]",
-  "description": "[Samenvatting]",
+  "headline": "[Title, max. about 110 characters]",
+  "description": "[Summary]",
   "image": [
-    "https://www.voorbeeld.be/img/[artikel].webp"
+    "https://www.example.com/img/[article].webp"
   ],
   "datePublished": "[2026-12-01T09:00:00+01:00]",
   "dateModified": "[2026-12-10T14:00:00+01:00]",
   "inLanguage": "nl-BE",
-  "mainEntityOfPage": "https://www.voorbeeld.be/blog/[slug]",
+  "mainEntityOfPage": "https://www.example.com/blog/[slug]",
   "author": {
     "@type": "Person",
-    "name": "[Naam auteur]",
-    "url": "https://www.voorbeeld.be/team/[auteur]",
-    "jobTitle": "[Functie]",
+    "name": "[Author name]",
+    "url": "https://www.example.com/team/[author]",
+    "jobTitle": "[Job title]",
     "sameAs": [
       "https://www.linkedin.com/in/[...]"
     ]
   },
   "publisher": {
-    "@id": "https://www.voorbeeld.be/#organization"
+    "@id": "https://www.example.com/#organization"
   }
 }

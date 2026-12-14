@@ -1,39 +1,39 @@
-# YMYL-sectoren
+# YMYL industries
 
-YMYL ("Your Money or Your Life") zijn onderwerpen die gezondheid, financiële situatie, veiligheid of rechten van mensen kunnen beïnvloeden: zorg en gezondheid, financiën en verzekeringen, juridisch advies, veiligheid, en informatie over overheid en burgerzaken. Zoekmachines en AI-systemen leggen hier de lat voor betrouwbaarheid hoger.
+YMYL ("Your Money or Your Life") covers topics that can affect people's health, financial situation, safety or rights: care and health, finance and insurance, legal advice, safety, and information about government and civic matters. Search engines and AI systems set a higher bar for trustworthiness here.
 
-Gebruik deze module naast het sitetype als de sector YMYL is.
+Use this module alongside the site type when the industry is YMYL.
 
-## Wat extra aandacht krijgt
+## What gets extra attention
 
-**Wie staat erachter**
-- Volledige bedrijfsgegevens: juridische naam, ondernemingsnummer, adres, toezichthouder of erkenning (bijvoorbeeld FSMA-registratie bij financiële diensten in België, RIZIV-nummer of beroepsorde bij zorgverleners, balie bij advocaten).
-- Teampagina's met kwalificaties.
+**Who is behind it**
+- Full company details: legal name, company registration number, address, regulator or accreditation (for example FSMA registration for financial services in Belgium, a RIZIV number or professional order for healthcare providers, the bar for lawyers).
+- Team pages with qualifications.
 
-**Wie schreef of controleerde de content**
-- Auteur met relevante expertise, en waar passend een vermelding "nagelezen door" met naam en kwalificatie.
-- Zichtbare datum van laatste inhoudelijke controle.
+**Who wrote or checked the content**
+- An author with relevant expertise and, where appropriate, a "reviewed by" mention with name and qualification.
+- A visible date of the last substantive review.
 
-**Bronnen**
-- Verwijzingen naar primaire bronnen (wetgeving, officiële instanties, wetenschappelijke publicaties).
+**Sources**
+- References to primary sources (legislation, official bodies, scientific publications).
 
-**Juridische en verplichte informatie**
-- Disclaimers waar wettelijk vereist, privacybeleid, cookiebeleid, klachtenprocedure.
-- Bij financiële producten: kosten, risico's en voorwaarden duidelijk en volledig. Die informatie nooit inkorten om een pagina compacter te maken.
+**Legal and mandatory information**
+- Disclaimers where legally required, privacy policy, cookie policy, complaints procedure.
+- For financial products: costs, risks and conditions stated clearly and completely. Never shorten this information to make a page more compact.
 
-## Vibe-coded valkuilen in YMYL
+## Vibe-coded pitfalls in YMYL
 
-- AI-gegenereerde copy met algemene of onjuiste claims over gezondheid, rendement of rechten. Signaleer zulke claims in de audit en laat ze controleren door een vakexpert. Herschrijf ze niet zelf tot nieuwe inhoudelijke claims.
-- Placeholder-teams, verzonnen testimonials of stockfoto's als "ons team". Signaleer dit als prioriteit; het schaadt vertrouwen en kan misleidend zijn.
-- Ontbrekende wettelijke vermeldingen omdat de generator ze niet voorzag.
+- AI-generated copy with general or incorrect claims about health, returns or rights. Flag such claims in the audit and have them checked by a subject-matter expert. Do not rewrite them yourself into new substantive claims.
+- Placeholder teams, made-up testimonials or stock photos presented as "our team". Flag this as a priority; it damages trust and can be misleading.
+- Missing legal notices because the generator did not include them.
 
 ## Structured data
 
-- `Organization` met `identifier` (ondernemingsnummer), `address`, `sameAs` naar officiële registers waar mogelijk.
-- `Person` voor auteurs en reviewers met `hasCredential` of `jobTitle`.
-- Zorg: `MedicalOrganization` of een specifiek subtype (`Dentist`, `Physician`) waar passend. Gebruik medische schema's voor content alleen als de inhoud door professionals is opgesteld.
-- `Article` met `author` en eventueel `reviewedBy` op `WebPage`.
+- `Organization` with `identifier` (company registration number), `address`, `sameAs` pointing to official registers where possible.
+- `Person` for authors and reviewers with `hasCredential` or `jobTitle`.
+- Healthcare: `MedicalOrganization` or a specific subtype (`Dentist`, `Physician`) where appropriate. Only use medical schemas for content if the content was written by professionals.
+- `Article` with `author`, and optionally `reviewedBy` on `WebPage`.
 
 ## GEO
 
-AI-systemen zijn bij YMYL-vragen terughoudender en verwijzen vaker naar gezaghebbende bronnen. Vermeldingen op officiële of erkende externe bronnen (beroepsverenigingen, overheidssites, kwaliteitsmedia) wegen hier zwaarder dan in andere sectoren.
+AI systems are more cautious with YMYL questions and refer more often to authoritative sources. Mentions on official or recognized external sources (professional associations, government sites, quality media) carry more weight here than in other industries.

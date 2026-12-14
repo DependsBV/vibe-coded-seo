@@ -1,4 +1,4 @@
-"""Gedeelde helpers: HTML ophalen en SEO-signalen extraheren. Alleen standaardbibliotheek."""
+"""Shared helpers: fetch HTML and extract SEO signals. Standard library only."""
 import json
 import re
 import ssl
@@ -23,7 +23,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def fetch(url, ua="googlebot", follow=True, timeout=20):
-    """Geeft dict terug: status, url (final), headers, body (str), error."""
+    """Returns a dict: status, url (final), headers, body (str), error."""
     headers = {"User-Agent": USER_AGENTS.get(ua, ua), "Accept": "text/html,application/xhtml+xml,*/*"}
     req = urllib.request.Request(url, headers=headers)
     handlers = [] if follow else [_NoRedirect()]
@@ -38,7 +38,7 @@ def fetch(url, ua="googlebot", follow=True, timeout=20):
         except Exception:
             body = ""
         return {"status": e.code, "url": url, "headers": dict(e.headers or {}), "body": body, "error": None}
-    except Exception as e:  # netwerk, DNS, TLS, time-out
+    except Exception as e:  # network, DNS, TLS, timeout
         return {"status": None, "url": url, "headers": {}, "body": "", "error": f"{type(e).__name__}: {e}"}
 
 

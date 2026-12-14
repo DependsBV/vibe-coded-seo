@@ -1,6 +1,6 @@
-# robots.txt template. Pas aan per site en per keuze van de klant.
-# Zoek- en gebruikersbots van AI-diensten toelaten maakt citaties in AI-antwoorden mogelijk.
-# Trainingsbots toelaten of blokkeren is een zakelijke keuze van de klant.
+# robots.txt template. Adjust per site and per client choice.
+# Allowing search and user bots of AI services makes citations in AI answers possible.
+# Allowing or blocking training bots is a business choice for the client.
 
 User-agent: *
 Disallow: /api/
@@ -9,9 +9,9 @@ Disallow: /account/
 Disallow: /cart
 Disallow: /checkout
 Disallow: /*?sort=
-# Blokkeer nooit JS- of CSS-bestanden; Google heeft ze nodig om te renderen.
+# Never block JS or CSS files; Google needs them to render.
 
-# AI-zoek- en gebruikersbots: toegelaten
+# AI search and user bots: allowed
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
 User-agent: Claude-SearchBot
@@ -23,7 +23,7 @@ Disallow: /api/
 Disallow: /dashboard/
 Disallow: /account/
 
-# AI-trainingsbots: kies per klant. Voorbeeld voor blokkeren:
+# AI training bots: choose per client. Example for blocking:
 # User-agent: GPTBot
 # User-agent: ClaudeBot
 # User-agent: Google-Extended
@@ -31,4 +31,4 @@ Disallow: /account/
 # User-agent: CCBot
 # Disallow: /
 
-Sitemap: https://www.voorbeeld.be/sitemap.xml
+Sitemap: https://www.example.com/sitemap.xml

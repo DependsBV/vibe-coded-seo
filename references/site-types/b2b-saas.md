@@ -1,53 +1,53 @@
-# B2B en SaaS
+# B2B and SaaS
 
-## Prioriteiten
+## Priorities
 
-1. Marketingsite volledig crawlbaar, app en login niet indexeerbaar
-2. Pagina-architectuur die de beslissingsreis volgt: features, use cases, sectoren, integraties, pricing, vergelijkingen
-3. Duidelijke entiteitsinformatie en bewijs (cases, klanten, certificeringen)
-4. Docs, helpcenter en changelog indexeerbaar als ze bestaan
+1. Marketing site fully crawlable, app and login not indexable
+2. A page architecture that follows the decision journey: features, use cases, industries, integrations, pricing, comparisons
+3. Clear entity information and proof (case studies, customers, certifications)
+4. Docs, help center and changelog indexable if they exist
 
-## Marketing en app scheiden
+## Separate marketing and app
 
-Vibe-coded SaaS-producten zitten vaak in één codebase: landingspagina, login en dashboard. Zorg dat:
-- app-routes (`/dashboard`, `/app`, `/settings`, `/login`, `/signup` als formulier) `noindex` krijgen en niet in de sitemap staan;
-- de marketingpagina's server-side of statisch renderen, ook als de app client-side mag blijven;
-- bij voorkeur de app op een subdomein (`app.`) staat, zodat de marketingsite op een contentvriendelijke stack kan.
+Vibe-coded SaaS products often live in one codebase: landing page, login and dashboard. Make sure that:
+- app routes (`/dashboard`, `/app`, `/settings`, `/login`, `/signup` as a form) get `noindex` and are not in the sitemap;
+- the marketing pages render server-side or statically, even if the app may remain client-side;
+- preferably, the app is on a subdomain (`app.`), so that the marketing site can be on a content-friendly stack.
 
-## Pagina-architectuur
+## Page architecture
 
-| Paginatype | Doel |
+| Page type | Purpose |
 |---|---|
-| Feature-pagina's | Eén functie per pagina, met wat het oplost |
-| Use case- of oplossingpagina's | Per probleem of job-to-be-done |
-| Sectorpagina's | Per doelsector, met relevante cases |
-| Integratiepagina's | Per integratie een eigen pagina ("X + HubSpot") |
-| Pricing | Prijzen of prijsrange als tekst, wat inbegrepen is |
-| Vergelijkingen en alternatieven | "X vs Y", "alternatieven voor Y" |
-| Cases | Per klant, met concrete resultaten |
+| Feature pages | One feature per page, with what it solves |
+| Use case or solution pages | Per problem or job-to-be-done |
+| Industry pages | Per target industry, with relevant case studies |
+| Integration pages | A separate page per integration ("X + HubSpot") |
+| Pricing | Prices or price range as text, what is included |
+| Comparisons and alternatives | "X vs Y", "alternatives to Y" |
+| Case studies | Per customer, with concrete results |
 
-AI-generators maken vaak één lange homepage met alles. Stel voor om die op te splitsen in aparte, linkbare pagina's.
+AI generators often create one long homepage with everything. Propose splitting it into separate, linkable pages.
 
 ## Structured data
 
-| Pagina | Schema | Rich result in Google |
+| Page | Schema | Rich result in Google |
 |---|---|---|
 | Homepage | `Organization`, `WebSite` | Context |
-| Product of pricing | `SoftwareApplication` (applicationCategory, operatingSystem, offers) | Beperkt; rich results voor software-apps zijn mogelijk met ratings, verder vooral context |
-| Docs of artikels | `TechArticle` of `Article` | Beperkt |
-| Cases | `Article` met `about` naar de klant | Context |
+| Product or pricing | `SoftwareApplication` (applicationCategory, operatingSystem, offers) | Limited; rich results for software apps are possible with ratings, otherwise mainly context |
+| Docs or articles | `TechArticle` or `Article` | Limited |
+| Case studies | `Article` with `about` pointing to the customer | Context |
 
-Gebruik `assets/schema/software-application.json`.
+Use `assets/schema/software-application.json`.
 
-## Typische fouten
+## Typical mistakes
 
-- Login- en dashboardroutes indexeerbaar, of de hele app achter een catch-all route met 200-status.
-- Pricing als client-side component die prijzen uit Stripe haalt.
-- Changelog en docs op een aparte tool zonder link vanaf de site.
-- Demo-boekingsformulier als enige conversiepad, zonder content die vragen beantwoordt.
+- Login and dashboard routes indexable, or the whole app behind a catch-all route with a 200 status.
+- Pricing as a client-side component that fetches prices from Stripe.
+- Changelog and docs on a separate tool without a link from the site.
+- A demo booking form as the only conversion path, without content that answers questions.
 
 ## GEO
 
-- Vergelijkings- en alternatievenpagina's worden in B2B veel geciteerd. Wees eerlijk en feitelijk over concurrenten.
-- Concrete cijfers: aantal klanten, integraties, uptime, certificeringen (ISO 27001, SOC 2), datalocatie (EU-hosting is een sterk argument in de Benelux).
-- Use cases per sector met klantnamen waar toegestaan.
+- Comparison and alternatives pages are cited a lot in B2B. Be honest and factual about competitors.
+- Concrete numbers: number of customers, integrations, uptime, certifications (ISO 27001, SOC 2), data location (EU hosting is a strong argument in the Benelux).
+- Use cases per industry with customer names where permitted.

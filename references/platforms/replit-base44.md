@@ -1,22 +1,22 @@
-# Replit en Base44
+# Replit and Base44
 
-**Laatst geverifieerd:** december 2026, op basis van externe metingen van eind 2026. Controleer de actuele documentatie voor je platformclaims doorgeeft.
+**Last verified:** December 2026, based on external measurements from late 2026. Check the current documentation before you pass on platform claims.
 
-Externe metingen tonen dat sites op Replit en Base44 vaak weinig leesbare tekst teruggeven voordat scripts draaien. Behandel ze dus als client-side tot de rendering-gate het tegendeel bewijst.
+External measurements show that sites on Replit and Base44 often return little readable text before scripts run. So treat them as client-side until the rendering gate proves otherwise.
 
 ## Replit
 
-- **Stack wisselt sterk** per project: Vite + React, Express met een SPA, Next.js, Flask of FastAPI met templates. Lees `.replit`, package.json of requirements.txt en kies daarna het passende frameworkbestand.
-- **Hosts:** `*.replit.app` en `*.repl.co`. Koppel een eigen domein en controleer canonicals en redirects.
-- **Server aanwezig:** omdat Replit-apps vaak al een Node- of Python-server hebben, is server-side renderen van de belangrijkste pagina's (of templates in Flask/Express) een haalbare route.
-- **Deploymenttype:** autoscale-deploys kunnen een koude start hebben die de eerste respons vertraagt. Houd rekening met time-outs van crawlers bij de rendering-gate.
+- **Stack varies widely** per project: Vite + React, Express with an SPA, Next.js, Flask or FastAPI with templates. Read `.replit`, package.json or requirements.txt and then choose the matching framework file.
+- **Hosts:** `*.replit.app` and `*.repl.co`. Connect a custom domain and check canonicals and redirects.
+- **Server present:** because Replit apps often already have a Node or Python server, server-side rendering of the most important pages (or templates in Flask/Express) is a feasible route.
+- **Deployment type:** autoscale deploys can have a cold start that delays the first response. Take crawler timeouts into account at the rendering gate.
 
 ## Base44
 
-- **Gesloten platform** met een eigen SDK (`@base44/sdk`) en hosting. Je hebt beperkte controle over de serverrespons.
-- **Werk vooral in prompt-modus**, of via een prerenderlaag op DNS- of CDN-niveau.
-- **Geschikt voor apps, minder voor contentsites.** Als SEO-verkeer een hoofddoel is (blog, veel landingspagina's), stel voor om het marketinggedeelte op een aparte, crawlbare stack te zetten (bijvoorbeeld Astro op het hoofddomein) en de Base44-app op een subdomein zoals `app.`.
+- **Closed platform** with its own SDK (`@base44/sdk`) and hosting. You have limited control over the server response.
+- **Work mainly in prompt mode**, or through a prerender layer at the DNS or CDN level.
+- **Suited for apps, less so for content sites.** If SEO traffic is a main goal (blog, many landing pages), propose putting the marketing part on a separate, crawlable stack (for example Astro on the main domain) and the Base44 app on a subdomain such as `app.`.
 
-## Algemeen voor beide
+## General for both
 
-Dezelfde basisproblemen als andere SPA-builders: globale meta, JS-navigatie, soft 404's, ontbrekende sitemap. Zie `checklist.md`.
+The same basic problems as other SPA builders: global meta, JS navigation, soft 404s, missing sitemap. See `checklist.md`.

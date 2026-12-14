@@ -1,11 +1,11 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "[Productnaam]",
+  "name": "[Product name]",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
-  "url": "https://www.voorbeeld.be/",
-  "description": "[Wat de software doet en voor wie]",
+  "url": "https://www.example.com/",
+  "description": "[What the software does and for whom]",
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "EUR",
@@ -14,7 +14,7 @@
     "offerCount": "[3]"
   },
   "publisher": {
-    "@id": "https://www.voorbeeld.be/#organization"
+    "@id": "https://www.example.com/#organization"
   },
-  "_opmerking": "aggregateRating alleen met echte, verifieerbare beoordelingen. Verwijder dit veld voor publicatie."
+  "_note": "aggregateRating only with real, verifiable ratings. Remove this field before publishing."
 }

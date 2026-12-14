@@ -1,49 +1,49 @@
-# SEO- en GEO-regels voor dit project
+# SEO and GEO rules for this project
 
-<!-- Template uit de vibe-coded-seo skill van Depends (depends.be). Vul de [velden] in en verwijder wat niet van toepassing is. -->
+<!-- Template from the vibe-coded-seo skill by Depends (depends.be). Fill in the [fields] and remove what does not apply. -->
 
-## Projectcontext
-- Productiedomein: [https://www.voorbeeld.be]
-- Sitetype: [bv. B2B-dienstverlener met blog]
-- Talen en markten: [nl-BE, fr-BE]
-- Doel: [leads / verkoop / bereik / lokale bezoeken]
+## Project context
+- Production domain: [https://www.example.com]
+- Site type: [e.g. B2B service business with blog]
+- Languages and markets: [nl-BE, fr-BE]
+- Goal: [leads / sales / reach / local visits]
 
 ## Rendering
-- Alle inhoudelijke pagina's renderen op de server of statisch. Hoofdcontent, title, meta, canonical, H1, interne links en JSON-LD staan in de HTML die de server terugstuurt, zonder JavaScript.
-- Haal paginadata op in de server-loader of servercomponent, niet in `useEffect` of een client-fetch.
-- Client-side rendering alleen voor interactieve onderdelen (formulieren, filters, carousels) en voor pagina's achter login.
+- All content pages render on the server or statically. Main content, title, meta, canonical, H1, internal links and JSON-LD are in the HTML the server returns, without JavaScript.
+- Fetch page data in the server loader or server component, not in `useEffect` or a client fetch.
+- Client-side rendering only for interactive parts (forms, filters, carousels) and for pages behind login.
 
-## Elke pagina
-- Unieke title en meta description, ingevuld via de centrale SEO-helper. Geen pagina zonder beide.
-- Eén beschrijvende H1, logische koppenvolgorde.
-- Self-referencing canonical, absoluut, op het productiedomein.
-- Open Graph-tags (title, description, image, url).
-- Bij meertaligheid: hreflang naar alle taalversies, vertaalde slug en meta, taalprefix in de URL.
+## Every page
+- Unique title and meta description, filled in via the central SEO helper. No page without both.
+- One descriptive H1, logical heading order.
+- Self-referencing canonical, absolute, on the production domain.
+- Open Graph tags (title, description, image, url).
+- For a multilingual setup: hreflang to all language versions, translated slug and meta, language prefix in the URL.
 
-## Links en routing
-- Navigatie altijd met echte links (`<a href>` of de Link-component van het framework). Geen `onClick` met `navigate()` voor navigatie.
-- Geen hash-routing.
-- Onbestaande URL's geven HTTP-status 404, niet 200.
-- Verplaatste pagina's krijgen een 301-redirect.
+## Links and routing
+- Navigation always with real links (`<a href>` or the framework's Link component). No `onClick` with `navigate()` for navigation.
+- No hash routing.
+- Nonexistent URLs return HTTP status 404, not 200.
+- Moved pages get a 301 redirect.
 
-## Sitemap en robots
-- Sitemap wordt automatisch gegenereerd uit routes en content, met alleen indexeerbare, canonieke URL's.
-- robots.txt verwijst naar de sitemap. Niet-productieomgevingen zijn noindex.
-- Blokkeer nooit JS- of CSS-bestanden.
+## Sitemap and robots
+- The sitemap is generated automatically from routes and content, with only indexable, canonical URLs.
+- robots.txt references the sitemap. Non-production environments are noindex.
+- Never block JS or CSS files.
 
 ## Structured data
-- JSON-LD server-side, alleen voor wat zichtbaar op de pagina staat. Geen verzonnen reviews, ratings, prijzen of adressen.
-- Organization en WebSite in de root-layout; BreadcrumbList op diepere pagina's.
-- Per paginatype: [bv. Service op dienstpagina's, Article op blogposts, Product op productpagina's].
+- JSON-LD server-side, only for what is visible on the page. No made-up reviews, ratings, prices or addresses.
+- Organization and WebSite in the root layout; BreadcrumbList on deeper pages.
+- Per page type: [e.g. Service on service pages, Article on blog posts, Product on product pages].
 
-## Afbeeldingen en performance
-- Alt-tekst op inhoudelijke afbeeldingen, width en height of aspect-ratio, WebP of AVIF.
-- LCP-afbeelding niet lazy loaden.
-- Geen volledige iconen- of animatiebibliotheken importeren voor een handvol elementen.
+## Images and performance
+- Alt text on content images, width and height or aspect-ratio, WebP or AVIF.
+- Do not lazy load the LCP image.
+- Do not import complete icon or animation libraries for a handful of elements.
 
 ## GEO
-- Kernfeiten (prijzen of prijsrange, adres, uren, specificaties, voorwaarden) als tekst in de HTML, niet alleen in afbeeldingen of widgets.
-- Begin inhoudelijke pagina's met een direct antwoord op de kernvraag.
+- Core facts (prices or price range, address, hours, specifications, terms) as text in the HTML, not only in images or widgets.
+- Start content pages with a direct answer to the core question.
 
-## Bij elke nieuwe pagina of route
-Controleer en meld: title, description, H1, canonical, server-gerenderde content, echte links ernaartoe, opgenomen in sitemap, juist schema, afbeeldingen met alt.
+## For every new page or route
+Check and report: title, description, H1, canonical, server-rendered content, real links pointing to it, included in the sitemap, correct schema, images with alt.
